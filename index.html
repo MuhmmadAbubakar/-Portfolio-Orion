@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abubakar Mughal: Web Developer and Automation Expert</title>
+<meta name="description" content="Interactive portfolio of Abubakar Mughal, Web Developer and Automation Expert. Websites, GoHighLevel, RPA and AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Abubakar Mughal home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>
+    <span>Abubakar Mughal</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="#demo">Live Demo</a>
+    <a href="#compare">Before and After</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-small btn-accent" href="https://calendly.com/abubakarmughal1401/30min" target="_blank" rel="noopener">Book a call</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Web Development, Automation, AI</p>
+      <h1>Give me a rough idea. I will turn it into a working site.</h1>
+      <p class="hero-sub">Hello, I am Abubakar Mughal. I build websites and web apps that look good and work well. I also set up automation and AI that follow up, book appointments, and keep business systems clean. GoHighLevel is one of the platforms I work with every day.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#demo">Try the interactive demo</a>
+        <a class="btn btn-ghost" href="#work">Explore my work</a>
+      </div>
+      <p class="hero-note">Based in Multan, Pakistan, working remotely. Experience across Hashturn, o1e Mortgage and HL Pro Tools.</p>
+    </div>
+    <figure class="hero-media">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Code on a laptop screen" loading="eager">
+      <figcaption>A working build, not just a mockup. Code, systems and follow up in one place.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section demo" id="demo">
+    <p class="eyebrow">01 / See it work</p>
+    <h2>Type a brief. Watch the plan take shape.</h2>
+    <p class="section-sub">Pick a brief below or write your own, then press Build the plan. The panel on the right walks through the same steps I use on real projects. Nothing is sent anywhere, it all runs on this page.</p>
+
+    <div class="demo-grid">
+      <div class="demo-input card">
+        <label for="briefInput">Your brief</label>
+        <textarea id="briefInput" rows="4">Build a 3D campus students can walk around and join classes from</textarea>
+        <div class="chip-row" role="group" aria-label="Example briefs">
+          <button type="button" class="chip is-active" data-brief="campus">3D campus, CampusVerse</button>
+          <button type="button" class="chip" data-brief="movie">Movie site</button>
+          <button type="button" class="chip" data-brief="automation">Daily reports</button>
+          <button type="button" class="chip" data-brief="crm">CRM follow up</button>
+        </div>
+        <button type="button" class="btn btn-accent btn-wide" id="runDemo">Build the plan</button>
+        <p class="demo-status" id="demoStatus" aria-live="polite">Ready when you are.</p>
+      </div>
+
+      <div class="demo-output card" aria-live="polite">
+        <div class="timeline-head">
+          <span class="dot dot-live"></span>
+          <span id="demoTitle">Plan for: 3D campus, CampusVerse</span>
+          <span class="timeline-time" id="demoTime">0 steps done</span>
+        </div>
+
+        <div class="player" id="demoPlayer">
+          <div class="player-stage">
+            <p class="player-kicker" id="playerKicker">Preview timeline</p>
+            <p class="player-caption" id="playerCaption">Press Play and watch the captions appear as the playhead moves.</p>
+            <p class="player-timecode"><span id="timeCurrent">0:00</span> / <span>0:30</span></p>
+          </div>
+          <div class="mock-timeline" id="mockTimeline" aria-label="Mock timeline. Use the scrub control below to move the playhead.">
+            <div class="track-row"><span class="track-name">Scenes</span><div class="track-lane" id="sceneTrack"></div></div>
+            <div class="track-row"><span class="track-name">Captions</span><div class="track-lane" id="captionTrack"></div></div>
+            <div class="track-row"><span class="track-name">Polish</span><div class="track-lane" id="polishTrack"></div></div>
+            <div class="playhead" id="playhead"><span class="playhead-knob"></span></div>
+          </div>
+          <div class="player-controls">
+            <button type="button" class="btn btn-accent btn-small" id="playDemo" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn-ghost btn-small" id="restartDemo">Restart</button>
+            <label class="scrub-label" for="timelineScrub">Scrub
+              <input type="range" id="timelineScrub" min="0" max="30000" value="0" step="100">
+            </label>
+          </div>
+        </div>
+        <ol class="steps" id="demoSteps">
+          <li data-step><span class="step-icon">1</span><div><strong>Brief</strong><p>Read the idea and agree what done looks like.</p></div></li>
+          <li data-step><span class="step-icon">2</span><div><strong>Plan</strong><p>Map the pages, data and tools needed.</p></div></li>
+          <li data-step><span class="step-icon">3</span><div><strong>Build</strong><p>Write the site or workflow and connect the data.</p></div></li>
+          <li data-step><span class="step-icon">4</span><div><strong>Polish</strong><p>Check it on phone and desktop and tidy the details.</p></div></li>
+          <li data-step><span class="step-icon">5</span><div><strong>Live</strong><p>Ship it, test the live version and hand it over.</p></div></li>
+        </ol>
+        <div class="progress" aria-hidden="true"><span id="demoProgress"></span></div>
+        <div class="demo-result" id="demoResult">
+          <strong>What you get</strong>
+          <p>CampusVerse: a 3D lobby with Library, Course Rooms, Cafe Bar and TV and Game Room, characters to talk to, and Zoom meetings inside the rooms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section compare" id="compare">
+    <p class="eyebrow">02 / Before and after</p>
+    <h2>Drag the handle. See the difference.</h2>
+    <p class="section-sub">Pick a project, then drag the slider or use the range control. The left side is the starting point, the right side is the finished result I aim for.</p>
+
+    <div class="chip-row" role="group" aria-label="Choose a project to compare">
+      <button type="button" class="chip compare-chip is-active" data-compare="campus">CampusVerse</button>
+      <button type="button" class="chip compare-chip" data-compare="movies">Hash Movies</button>
+      <button type="button" class="chip compare-chip" data-compare="reports">Daily Reports</button>
+    </div>
+
+    <div class="compare-frame" id="compareFrame">
+      <img class="compare-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" alt="Students working together on laptops" loading="lazy">
+      <div class="compare-after" id="compareAfter">
+        <img class="compare-img" src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1400&q=80" alt="A person using a virtual reality headset" loading="lazy">
+      </div>
+      <span class="compare-label label-before">Before</span>
+      <span class="compare-label label-after">After</span>
+      <div class="compare-handle" id="compareHandle" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <label class="compare-control" for="compareRange">Compare slider
+      <input type="range" id="compareRange" min="0" max="100" value="55">
+    </label>
+    <div class="compare-caption card">
+      <strong id="compareTitle">CampusVerse: from a flat idea to a place you can walk around</strong>
+      <p id="compareText">Before: a list of rooms on a page. After: a 3D lobby with a Library, Course Rooms, Cafe Bar and TV and Game Room, plus characters to talk to and real Zoom meetings you can join from inside a room.</p>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <p class="eyebrow">03 / Selected work</p>
+    <h2>Five projects. Click one to open it up.</h2>
+    <p class="section-sub">Each card is a real project. Select a card and the detail panel underneath updates with what it is, what I did and the tools behind it.</p>
+
+    <div class="project-grid" id="projectGrid">
+      <button type="button" class="project-card is-active" data-project="campusverse">
+        <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1000&q=80" alt="A person using a virtual reality headset" loading="lazy">
+        <span class="project-card-body"><span class="tag">Next.js, 3D Campus</span><strong>CampusVerse</strong><span>A virtual campus students walk around in 3D.</span></span>
+      </button>
+      <button type="button" class="project-card" data-project="hashmovies">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=80" alt="A cinema screen in a dark theatre" loading="lazy">
+        <span class="project-card-body"><span class="tag">Web Development</span><strong>Hash Movies</strong><span>Movie search with live ratings and trailers.</span></span>
+      </button>
+      <button type="button" class="project-card" data-project="o1e">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80" alt="A laptop showing charts and analytics" loading="lazy">
+        <span class="project-card-body"><span class="tag">GoHighLevel, CRM</span><strong>o1e Mortgage</strong><span>A dashboard that keeps loan work easy to follow.</span></span>
+      </button>
+      <button type="button" class="project-card" data-project="hermes">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" alt="Colourful code on a dark screen" loading="lazy">
+        <span class="project-card-body"><span class="tag">Local AI Agent</span><strong>Hermes</strong><span>My local AI agent with 21 tools and 52 skills.</span></span>
+      </button>
+      <button type="button" class="project-card" data-project="reports">
+        <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1000&q=80" alt="A person working on a laptop" loading="lazy">
+        <span class="project-card-body"><span class="tag">Power Automate, Teams</span><strong>Daily Report Automation</strong><span>End of day reports posted for the team, automatically.</span></span>
+      </button>
+    </div>
+
+    <article class="project-detail card" id="projectDetail" aria-live="polite">
+      <p class="tag" id="detailTag">Next.js, 3D Campus</p>
+      <h3 id="detailTitle">CampusVerse</h3>
+      <p id="detailText">A virtual open world campus for students. Log in, walk around a 3D lobby, see who is online, and step into the Library, Course Rooms, Cafe Bar and TV and Game Room. Layla the librarian and Rayan the barista are there to talk to, and you can join a real Zoom meeting from inside a room.</p>
+      <p class="detail-meta" id="detailMeta">Built with Next.js 14, React Three Fiber and Three.js, with video calls through the Zoom Meeting SDK.</p>
+      <a class="text-link" id="detailLink" href="https://abubakar-mughal.netlify.app/" target="_blank" rel="noopener">See it on my main portfolio</a>
+    </article>
+  </section>
+
+  <section class="section" id="skills">
+    <p class="eyebrow">04 / Skills</p>
+    <h2>What I work with.</h2>
+    <p class="section-sub">Six areas cover most of my work. Websites first, then the systems and AI that keep them running. Click any skill card and the preview panel underneath switches to that skill.</p>
+    <div class="skills-grid">
+      <article class="skill card skill-card is-active" data-skill="web" tabindex="0" role="button" aria-pressed="true" aria-label="Show Web Development preview"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Web Development</h3><p>Websites and web apps that look good, load fast and work well on every screen.</p><p class="tags">HTML, CSS, JavaScript, TypeScript, Astro</p></article>
+      <article class="skill card skill-card" data-skill="agents" tabindex="0" role="button" aria-pressed="false" aria-label="Show AI Agents and Automation preview"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><h3>AI Agents and Automation</h3><p>Agentic AI and automation that take on multi step work, so people spend less time on repetitive tasks.</p><p class="tags">Agentic AI, Hermes, Grok, Muse AI, RPA</p></article>
+      <article class="skill card skill-card" data-skill="ghl" tabindex="0" role="button" aria-pressed="false" aria-label="Show GoHighLevel preview"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M7 15h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><h3>GoHighLevel</h3><p>CRM, pipelines and calendars, plus workflows and AI automation inside GoHighLevel.</p><p class="tags">CRM, Pipelines, Calendars, Workflows</p></article>
+      <article class="skill card skill-card" data-skill="games" tabindex="0" role="button" aria-pressed="false" aria-label="Show Game Development preview"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a4 4 0 014 4v1a3 3 0 01-5.2 2L15 14H9l-1.8 2A3 3 0 012 14v-1a4 4 0 014-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 12v3M6 13.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><h3>Game Development</h3><p>Building interactive games and playful experiences on the web.</p><p class="tags">Interactive, Web games</p></article>
+      <article class="skill card skill-card" data-skill="nextjs" tabindex="0" role="button" aria-pressed="false" aria-label="Show Next.js and React preview"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-11 4 7 2-3 4 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><h3>Next.js and React</h3><p>Modern web apps built with Next.js and React, with project pages and more than one language.</p><p class="tags">Next.js 14, React 18</p></article>
+      <article class="skill card skill-card" data-skill="ecommerce" tabindex="0" role="button" aria-pressed="false" aria-label="Show E-commerce Development preview"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2l2.4 11h10.4l2-8H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg><h3>E-commerce Development</h3><p>Online stores and shopping experiences, with product listings and search that help people find what they want.</p><p class="tags">Storefronts, Product search</p></article>
+    </div>
+    <article class="project-detail card" id="skillDetail" aria-live="polite">
+      <p class="tag" id="skillDetailTag">Preview: Build</p>
+      <h3 id="skillDetailTitle">Web Development in practice</h3>
+      <p id="skillDetailText">For Hash Movies I built the whole site in Astro, with search, trending lists and clean movie pages that load fast on a phone.</p>
+      <p class="detail-meta" id="skillDetailMeta">Example: Hash Movies and my main portfolio site.</p>
+    </article>
+  </section>
+
+  <section class="section" id="experience">
+    <p class="eyebrow">05 / Experience</p>
+    <h2>The work behind the skills.</h2>
+    <div class="rows">
+      <div class="row"><div><h3>HL Pro Tools</h3><p class="role">Technical Expert, Nov 2025 to Nov 2026</p></div><p>Technical Expert in the HighLevel ecosystem, helping people understand issues, fix workflows, and get the most from their GoHighLevel setup.</p></div>
+      <div class="row"><div><h3>Hashturn</h3><p class="role">Senior Website Developer and RPA Automation Expert, Oct 2024 to Oct 2025</p></div><p>Website development, RPA automation and agentic AI. I build and fix GoHighLevel workflows, work the CRM and pipelines, and set up AI automation so follow ups and bookings happen reliably.</p></div>
+      <div class="row"><div><h3>o1e Mortgage</h3><p class="role">Agency Admin, Jan 2025 to Sep 2025, 8 months</p></div><p>Managing the CRM, pipelines and sub accounts, building and fixing workflows, and keeping follow ups, calendars and conversations in order.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <p class="eyebrow">06 / Certificates and Education</p>
+    <h2>Learning, completed.</h2>
+    <p class="section-sub">Course completions are labelled as course completions, not certificates.</p>
+    <div class="two-col">
+      <div>
+        <article class="item"><h3>Build a Website using an API with HTML, JavaScript, and JSON</h3><p class="meta">Coursera, February 2025, Certificate</p><p>I built a website that pulls data from an API and shows it with HTML, JavaScript and JSON.</p></article>
+        <article class="item"><h3>Introduction to Artificial Intelligence</h3><p class="meta">IBM SkillsBuild, 20 November 2026, Course completion</p><p>An introduction to AI, what it is, how it works, and where people use it.</p></article>
+        <article class="item"><h3>AI Fundamentals Glossary</h3><p class="meta">IBM SkillsBuild, 2026, Course completion</p><p>A short glossary covering the basic AI words and what they mean.</p></article>
+      </div>
+      <div>
+        <article class="item"><h3>University of Central Punjab</h3><p class="meta">Bachelor of Computer Science, 2024 to Present</p><p>I am studying computer science here now, alongside my work. I am also Vice President of the IT Society.</p></article>
+        <article class="item"><h3>Government Science College</h3><p class="meta">ICS, Intermediate in Computer Science, 2022 to 2024</p><p>Where I got my grounding in computing, before university. I was captain of the soccer team here.</p></article>
+        <article class="item"><h3>Government Millat High School</h3><p class="meta">High School, 2020 to 2022</p><p>High school, and the start of my education.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <p class="eyebrow">07 / Contact</p>
+    <h2>Work with me.</h2>
+    <p class="section-sub">I build the site, set up the systems, and keep everything running. Based in Multan, Pakistan, working remotely.</p>
+    <div class="hero-actions">
+      <a class="btn btn-accent" href="https://calendly.com/abubakarmughal1401/30min" target="_blank" rel="noopener">Book a call</a>
+      <a class="btn btn-ghost" href="mailto:m.abubakarmughal23@gmail.com">Email me</a>
+    </div>
+    <div class="cta-links">
+      <a href="https://www.linkedin.com/in/muhammadabubakarmughal" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/MuhmmadAbubakar" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://abubakar-mughal.netlify.app/" target="_blank" rel="noopener">Main portfolio</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>Abubakar Mughal</strong> Web Developer and Automation Expert, Multan, Pakistan.</p>
+  <p class="footer-note">Original portfolio site. Interactive layout ideas were used as inspiration only. All copy, names and visuals on this page are my own portfolio content or stock photos. Stock photos from Unsplash.</p>
+  <p>Copyright <span id="year">2026</span> Abubakar Mughal.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
