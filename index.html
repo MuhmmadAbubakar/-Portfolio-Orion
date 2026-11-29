@@ -113,7 +113,7 @@
   <section class="section agents" id="agents">
     <p class="eyebrow">02 / Meet the team</p>
     <h2>Meet the people behind the projects.</h2>
-    <p class="section-sub">Five friendly faces from the worlds I build. They pop up one at a time to say hello. Click any of them, or click a project or skill card below, and the related person pops up with their line.</p>
+    <p class="section-sub">Five friendly faces from the worlds I build. They do not just sit there: chat with them. Type a question below, tap a quick question, or click a person, a project or a skill card, and they jump to the front and answer in their own words.</p>
 
     <div class="agent-stage card">
       <div class="agent-bubble" id="agentBubble" aria-live="polite">
@@ -121,24 +121,39 @@
         <p class="agent-speech" id="agentSpeech">Welcome to the Library. Tell me what you are studying and I will find you a quiet corner.</p>
         <p class="agent-detail" id="agentDetail">Layla looks after the Library in CampusVerse, the 3D campus where students meet, read and join classes.</p>
       </div>
+
+      <div class="agent-chat" id="agentChat">
+        <div class="agent-chips" id="agentChips" role="group" aria-label="Quick questions for the active team member"></div>
+        <div class="agent-chat-row">
+          <label class="chat-label" for="agentChatInput">Chat with <span id="agentChatName">Layla</span></label>
+          <input type="text" id="agentChatInput" placeholder="Ask me anything about Abubakar and his work..." autocomplete="off">
+          <button type="button" class="btn btn-accent btn-small" id="agentChatSend">Send</button>
+        </div>
+        <p class="agent-chat-note">This chat runs entirely on this page. Nothing you type is sent to a server.</p>
+      </div>
       <div class="agents-row" id="agentsRow">
         <button type="button" class="agent is-active" data-agent="layla" aria-pressed="true" style="--delay:0s">
+          <span class="agent-mini" aria-hidden="true">Tap to chat with me</span>
           <span class="agent-photo"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="Portrait of Layla" loading="lazy"></span>
           <strong>Layla</strong><span>Librarian, CampusVerse</span>
         </button>
         <button type="button" class="agent" data-agent="rayan" aria-pressed="false" style="--delay:.12s">
+          <span class="agent-mini" aria-hidden="true">Tap to chat with me</span>
           <span class="agent-photo"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Portrait of Rayan" loading="lazy"></span>
           <strong>Rayan</strong><span>Barista, CampusVerse Cafe</span>
         </button>
         <button type="button" class="agent" data-agent="maya" aria-pressed="false" style="--delay:.24s">
+          <span class="agent-mini" aria-hidden="true">Tap to chat with me</span>
           <span class="agent-photo"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80" alt="Portrait of Maya" loading="lazy"></span>
           <strong>Maya</strong><span>Movie guide, Hash Movies</span>
         </button>
         <button type="button" class="agent" data-agent="omar" aria-pressed="false" style="--delay:.36s">
+          <span class="agent-mini" aria-hidden="true">Tap to chat with me</span>
           <span class="agent-photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Portrait of Omar" loading="lazy"></span>
           <strong>Omar</strong><span>Mortgage and CRM, o1e</span>
         </button>
         <button type="button" class="agent" data-agent="sana" aria-pressed="false" style="--delay:.48s">
+          <span class="agent-mini" aria-hidden="true">Tap to chat with me</span>
           <span class="agent-photo"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Portrait of Sana" loading="lazy"></span>
           <strong>Sana</strong><span>AI automation guide, Hermes</span>
         </button>
@@ -239,6 +254,16 @@
   <p class="footer-note">Original portfolio site. Interactive layout ideas were used as inspiration only. All copy, names and visuals on this page are my own portfolio content or stock photos. Stock photos from Unsplash.</p>
   <p>Copyright <span id="year">2026</span> Abubakar Mughal.</p>
 </footer>
+
+<div class="mascot-wrap" id="mascotWrap">
+  <button type="button" class="mascot is-walking" id="mascot" data-direction="right" aria-label="Mascot girl. Click her and she walks to the other side, waves and says hello.">
+    <span class="mascot-bubble" id="mascotBubble">Hello, I am Remi, the site mascot. Click me and I will walk over. Talk to the team above, or book a call with Abubakar.</span>
+    <span class="mascot-sleepz" id="mascotSleepZ" hidden>Z z z</span>
+    <span class="mascot-stage" aria-hidden="true"><canvas id="mascotCanvas" width="180" height="200"></canvas><span class="mascot-fallback" id="mascotFallback" hidden>Remi, the site mascot</span></span>
+    <span class="mascot-name">Remi</span>
+  </button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

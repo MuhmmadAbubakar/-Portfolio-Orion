@@ -222,72 +222,319 @@
   renderTimeline();
   positionPlayhead();
 
-  // 2) Human interactive agents: pop up, rotate, and react to cards
+  // 2) Human interactive agents: chat, movement, and card reactions
   var agents = {
-    layla: { name: 'Layla, Librarian in the CampusVerse Library', speech: 'Welcome to the Library. Tell me what you are studying and I will find you a quiet corner.', detail: 'Layla looks after the Library in CampusVerse, the 3D campus where students meet, read and join classes.' },
-    rayan: { name: 'Rayan, Barista in the CampusVerse Cafe', speech: 'Coffee is on. Pull up a chair, the Cafe is where the campus slows down.', detail: 'Rayan runs the Cafe Bar in CampusVerse and is the friendly face students meet between classes.' },
-    maya: { name: 'Maya, Movie guide for Hash Movies', speech: 'Looking for something to watch? I will find you a film with a real rating and a trailer.', detail: 'Maya is the face of Hash Movies, the fast movie site with ratings from TMDB and trailers through YouTube.' },
-    omar: { name: 'Omar, Mortgage and CRM guide for o1e', speech: 'No lead gets forgotten on my watch. Pipelines, calendars and follow ups, all in order.', detail: 'Omar stands for the o1e Mortgage work: a clean GoHighLevel CRM and a dashboard the team can follow.' },
-    sana: { name: 'Sana, AI automation guide for Hermes', speech: 'Give me the repetitive work. I will set up the agent and the workflow so it just happens.', detail: 'Sana is the guide to Hermes and the automation work: a local AI agent with 21 tools and 52 skills, plus flows that post daily reports on their own.' }
+    layla: { first: 'Layla', name: 'Layla, Librarian in the CampusVerse Library', speech: 'Welcome to the Library. Ask me about CampusVerse, or tap a question below.', detail: 'Layla looks after the Library in CampusVerse, the 3D campus where students meet, read and join classes.', chips: ['What is CampusVerse?', 'Where is the Library?', 'Can I join a class?', 'Who built this?'] },
+    rayan: { first: 'Rayan', name: 'Rayan, Barista in the CampusVerse Cafe', speech: 'Coffee is on. Ask me about the Cafe, the Game Room, or CampusVerse.', detail: 'Rayan runs the Cafe Bar in CampusVerse and is the friendly face students meet between classes.', chips: ['What is in the Cafe?', 'Is there a game room?', 'What is CampusVerse?', 'How do I hire Abubakar?'] },
+    maya: { first: 'Maya', name: 'Maya, Movie guide for Hash Movies', speech: 'Looking for something to watch? Ask me how Hash Movies works.', detail: 'Maya is the face of Hash Movies, the fast movie site with ratings from TMDB and trailers through YouTube.', chips: ['How does Hash Movies work?', 'Where do ratings come from?', 'What skills does Abubakar have?', 'How do I book a call?'] },
+    omar: { first: 'Omar', name: 'Omar, Mortgage and CRM guide for o1e', speech: 'No lead gets forgotten on my watch. Ask me about o1e Mortgage, GoHighLevel or CRM follow up.', detail: 'Omar stands for the o1e Mortgage work: a clean GoHighLevel CRM and a dashboard the team can follow.', chips: ['What did he do at o1e Mortgage?', 'What is GoHighLevel?', 'Can he fix my CRM follow up?', 'How do I hire him?'] },
+    sana: { first: 'Sana', name: 'Sana, AI automation guide for Hermes', speech: 'Give me the repetitive work. Ask me about Hermes, AI agents, automation or the daily reports.', detail: 'Sana guides Hermes and the automation work: a local AI agent with 21 tools and 52 skills, plus flows that post daily reports on their own.', chips: ['What is Hermes?', 'What automation can he build?', 'How do daily reports work?', 'How do I book a call?'] }
   };
   var agentKeys = Object.keys(agents);
-  var agentIndex = 0;
+  var agentIndex = 0, activeAgent = 'layla';
+  var lastInteraction = Date.now();
   var bubbleName = document.getElementById('agentBubbleName');
   var bubbleSpeech = document.getElementById('agentSpeech');
   var bubbleDetail = document.getElementById('agentDetail');
-  var agentTimer = null;
-
-  function selectAgent(key) {
-    var data = agents[key];
-    if (!data) return;
-    agentIndex = agentKeys.indexOf(key);
+  var chipsBox = document.getElementById('agentChips');
+  var chatInput = document.getElementById('agentChatInput');
+  var chatSend = document.getElementById('agentChatSend');
+  var chatName = document.getElementById('agentChatName');
+  var agentStage = document.getElementById('agents');
+  var typingTimers = [];
+  function touch() { lastInteraction = Date.now(); if (document.body) document.body.classList.add('is-chatting'); setTimeout(function(){ if (Date.now()-lastInteraction>=9000 && document.body) document.body.classList.remove('is-chatting'); }, 9500); }
+  function renderChips(key) {
+    if (!chipsBox) return;
+    chipsBox.innerHTML = '';
+    agents[key].chips.forEach(function (q) {
+      var b = document.createElement('button'); b.type='button'; b.className='chat-chip'; b.textContent=q;
+      b.addEventListener('click', function(){ askAgent(q); });
+      chipsBox.appendChild(b);
+    });
+  }
+  function selectAgent(key, speechOverride, detailOverride) {
+    var data = agents[key]; if (!data) return;
+    activeAgent = key; agentIndex = agentKeys.indexOf(key);
     document.querySelectorAll('[data-agent]').forEach(function (el) {
       var on = el.getAttribute('data-agent') === key;
-      el.classList.toggle('is-active', on);
-      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      el.classList.toggle('is-active', on); el.setAttribute('aria-pressed', on?'true':'false');
+      var mini = el.querySelector('.agent-mini'); if (mini) mini.textContent = speechOverride || data.speech;
     });
     if (bubbleName) bubbleName.textContent = data.name;
-    if (bubbleSpeech) bubbleSpeech.textContent = data.speech;
-    if (bubbleDetail) bubbleDetail.textContent = data.detail;
+    if (bubbleSpeech) bubbleSpeech.textContent = speechOverride || data.speech;
+    if (bubbleDetail) bubbleDetail.textContent = detailOverride || data.detail;
+    if (chatName) chatName.textContent = data.first;
+    renderChips(key);
   }
-  function startAgentRotation() {
-    if (agentTimer) clearInterval(agentTimer);
-    agentTimer = setInterval(function () {
-      agentIndex = (agentIndex + 1) % agentKeys.length;
-      selectAgent(agentKeys[agentIndex]);
-    }, 3000);
+  function jumpAgent(key) {
+    document.querySelectorAll('[data-agent]').forEach(function (el) {
+      if (el.getAttribute('data-agent')===key) { el.classList.remove('is-jumping'); void el.offsetWidth; el.classList.add('is-jumping'); setTimeout(function(){ el.classList.remove('is-jumping'); }, 600); }
+    });
   }
+  function answerFor(key, raw) {
+    var q = (raw||'').toLowerCase(), a = agents[key];
+    function has(){ return Array.prototype.some.call(arguments, function(w){ return q.indexOf(w)>-1; }); }
+    if (has('hello','hi','hey','salam')) return 'Hello, I am ' + a.first + '. Lovely to meet you. I can tell you about Abubakar and his work, or tap one of my questions below.';
+    if (has('price','cost','how much','rate','charge')) return 'Abubakar does not list a fixed price here, because every build is different. The honest next step is a free 30 minute call on his Calendly, where he scopes the work with you. Use the Book a call button at the top.';
+    if (has('book','contact','hire','call','email','work with')) return 'You can hire Abubakar or book a free 30 minute call with the Book a call button at the top of this page, or email him at m.abubakarmughal23@gmail.com. He is based in Multan, Pakistan and works remotely.';
+    if (has('library')) return 'The Library is my room in CampusVerse. Students walk in, browse, and meet Layla, that is me, the librarian character Abubakar built into the 3D campus.';
+    if (has('cafe','coffee','barista')) return 'The Cafe Bar is Rayan\u2019s corner of CampusVerse. Students can sit, get a coffee and listen to music there between classes. Rayan is the cheerful barista character.';
+    if (has('game room','games','game')) return 'CampusVerse has a TV and Game Room where students can hang out, and Abubakar also builds web games. Game Development is one of his six skill cards below.';
+    if (has('zoom','join a class','join class','course room','class')) return 'Yes. In CampusVerse the Course Rooms hold real Zoom meetings. You join from inside the room with a meeting number and passcode, through the Zoom Meeting SDK.';
+    if (has('campusverse','campus','3d')) return 'CampusVerse is Abubakar\u2019s 3D virtual campus, built with Next.js 14, React Three Fiber and Three.js. Students walk a lobby into a Library, Course Rooms, a Cafe Bar and a TV and Game Room, talk to characters like Layla and Rayan, and join real Zoom meetings inside.';
+    if (has('movie','film','tmdb','trailer','hash')) return 'Hash Movies is Abubakar\u2019s movie site, built with Astro. Search and trending lists are fast, ratings come directly from TMDB, and trailers play through YouTube. Maya is its guide, and yes, the API key itself is never put on the site.';
+    if (has('mortgage','o1e','encompass','loan')) return 'At o1e Mortgage, Abubakar was Agency Admin. He managed the GoHighLevel CRM, pipelines and sub accounts, built workflows, and built an Encompass app that pulls loan data into a dashboard with user stats.';
+    if (has('gohighlevel','ghl','crm','pipeline','follow up','follow-up','lead')) return 'GoHighLevel is daily work for Abubakar: CRM, pipelines, calendars, workflows and AI automation that follow up with leads, book appointments and keep conversations in order. He does this at HL Pro Tools and did it at o1e Mortgage and Hashturn.';
+    if (has('hermes')) return 'Hermes is Abubakar\u2019s local AI agent running on his own PC: Hermes Agent with Ollama and a Qwen model, 21 tools and 52 skills. It can even reply on WhatsApp from its library.';
+    if (has('report','power automate','teams','shift')) return 'The Daily Report Automation at Hashturn runs in Microsoft Teams. Each team member\u2019s end of day form is posted by a Power Automate flow into the Daily Report channel automatically, and the same system holds shifts, clock in and out, and time off requests.';
+    if (has('automation','ai','agent','rpa','workflow')) return 'Abubakar builds AI agents and automation for a living: agentic AI, Hermes, Grok and Muse AI, RPA, GoHighLevel workflows, and Power Automate flows, so repetitive follow up, bookings and reports just happen on their own.';
+    if (has('skill','tech','stack','website','web','next','react','astro')) return 'Abubakar\u2019s six skills are Web Development (HTML, CSS, JavaScript, TypeScript, Astro), GoHighLevel, AI Agents and Automation, Game Development, Next.js and React, and E-commerce Development. Click a skill card below and the right one of us will tell you more.';
+    if (has('who built','who is abubakar','about')) return 'Abubakar Mughal is a Web Developer and Automation Expert from Multan, Pakistan, studying Computer Science at the University of Central Punjab. He has worked at HL Pro Tools, Hashturn and o1e Mortgage.';
+    return 'Good question. I am ' + a.first + ', and I know most about my own project, but I can answer about CampusVerse, Hash Movies, o1e Mortgage, Hermes, the daily report automation, Abubakar\u2019s skills, and how to book a call with him. Try one of the questions below.';
+  }
+  function typeAnswer(key, question) {
+    typingTimers.forEach(clearTimeout); typingTimers = [];
+    if (!bubbleSpeech) return;
+    var answer = answerFor(key, question);
+    bubbleSpeech.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+    if (bubbleDetail) bubbleDetail.textContent = 'You asked: ' + question;
+    typingTimers.push(setTimeout(function () {
+      var i = 0; bubbleSpeech.textContent = '';
+      var iv = setInterval(function () {
+        i += 6; bubbleSpeech.textContent = answer.slice(0, i);
+        if (i >= answer.length) clearInterval(iv);
+      }, 15);
+      typingTimers.push(iv);
+    }, 450));
+  }
+  function askAgent(question) {
+    var q = (question||'').trim(); if (!q) return;
+    touch(); jumpAgent(activeAgent);
+    typeAnswer(activeAgent, q);
+    if (chatInput) chatInput.value = '';
+  }
+  if (chatSend) chatSend.addEventListener('click', function(){ askAgent(chatInput ? chatInput.value : ''); });
+  if (chatInput) {
+    chatInput.addEventListener('keydown', function(e){ if (e.key==='Enter') { e.preventDefault(); askAgent(chatInput.value); } });
+    chatInput.addEventListener('focus', touch); chatInput.addEventListener('input', touch);
+  }
+  if (agentStage) { agentStage.addEventListener('mouseenter', touch); agentStage.addEventListener('mousemove', touch); }
+  setInterval(function () {
+    if (Date.now() - lastInteraction < 10000) return;
+    agentIndex = (agentIndex + 1) % agentKeys.length;
+    selectAgent(agentKeys[agentIndex]);
+  }, 3000);
   document.querySelectorAll('[data-agent]').forEach(function (el) {
-    el.addEventListener('click', function () { selectAgent(el.getAttribute('data-agent')); startAgentRotation(); });
+    el.addEventListener('click', function () { touch(); selectAgent(el.getAttribute('data-agent')); jumpAgent(el.getAttribute('data-agent')); });
   });
-
-  // Project cards pop up the related agent
   var projectAgents = { campusverse: 'layla', hashmovies: 'maya', o1e: 'omar', hermes: 'sana', reports: 'sana' };
+  var projectLines = {
+    campusverse: 'This is my project: CampusVerse, the 3D campus. Ask me what is in the Library or how classes work.',
+    hashmovies: 'This is my project: Hash Movies. Ask me where the ratings come from.',
+    o1e: 'This is my project: o1e Mortgage. Ask me about the CRM, pipelines or the dashboard.',
+    hermes: 'This is my project: Hermes, the local AI agent. Ask me what it can do.',
+    reports: 'This is also mine: Daily Report Automation. Ask me how the reports post themselves.'
+  };
   document.querySelectorAll('[data-project]').forEach(function (card) {
     card.addEventListener('click', function () {
       document.querySelectorAll('[data-project]').forEach(function (c) { c.classList.toggle('is-active', c === card); });
-      selectAgent(projectAgents[card.getAttribute('data-project')]);
-      startAgentRotation();
+      var k = projectAgents[card.getAttribute('data-project')];
+      touch(); selectAgent(k, projectLines[card.getAttribute('data-project')]); jumpAgent(k);
     });
   });
-
-  // Skill cards pop up the related agent
   var skillAgents = { web: 'maya', agents: 'sana', ghl: 'omar', games: 'rayan', nextjs: 'layla', ecommerce: 'maya' };
+  var skillLines = {
+    web: 'Web Development is behind Hash Movies: fast Astro pages that load well on a phone. Ask me about the movie site.',
+    agents: 'AI Agents and Automation is my area: Hermes, RPA and workflows. Ask me what Hermes can do.',
+    ghl: 'GoHighLevel is my daily work: CRM, pipelines, calendars and follow up workflows. Ask me about o1e.',
+    games: 'Game Development: playful interactive web games, and the Game Room in CampusVerse. Ask me about the game room.',
+    nextjs: 'Next.js and React built CampusVerse, my 3D campus. Ask me what CampusVerse is.',
+    ecommerce: 'E-commerce Development: storefronts with product search, like the CoolStore build. Ask me about his skills.'
+  };
   function selectSkill(card) {
-    document.querySelectorAll('[data-skill]').forEach(function (c) {
-      var on = c === card;
-      c.classList.toggle('is-active', on);
-      c.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    selectAgent(skillAgents[card.getAttribute('data-skill')]);
-    startAgentRotation();
+    document.querySelectorAll('[data-skill]').forEach(function (c) { var on=c===card; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', on?'true':'false'); });
+    var k = skillAgents[card.getAttribute('data-skill')];
+    touch(); selectAgent(k, skillLines[card.getAttribute('data-skill')]); jumpAgent(k);
   }
   document.querySelectorAll('[data-skill]').forEach(function (card) {
     card.addEventListener('click', function () { selectSkill(card); });
-    card.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectSkill(card); }
-    });
+    card.addEventListener('keydown', function (e) { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); selectSkill(card); } });
   });
   selectAgent('layla');
-  startAgentRotation();
+
+  // 3) Remi: original Rem-inspired 3D mascot (blue bob, maid-style blue and white dress).
+  // Inspired only, not a copy of any existing character. Built from Three.js primitives.
+  var mascotBtn = document.getElementById('mascot');
+  var mascotBubble = document.getElementById('mascotBubble');
+  var mascotSleepZ = document.getElementById('mascotSleepZ');
+  var mascotLines = [
+    'Hello, I am Remi, the site mascot. Talk to the team above, they really chat back.',
+    'Psst, the five people above answer questions. Try asking Layla about CampusVerse.',
+    'Want to work with Abubakar? The Book a call button at the top is the fastest way.',
+    'Have a look at his projects below. CampusVerse is my favourite, it has a library and a cafe.'
+  ];
+  var mascotReactions = ['wave','spin','jump','bow'];
+  var mascotDir = 1, mascotLineIdx = 0, mascotReactIdx = 0, mascotLast = Date.now(), mascotWaveUntil = 0;
+  var mouseNX = 0, mouseNY = 0;
+  function mascotWake() {
+    mascotLast = Date.now();
+    if (mascotBtn) { mascotBtn.classList.remove('is-sleeping'); mascotBtn.setAttribute('data-state','awake'); }
+    if (mascotSleepZ) mascotSleepZ.hidden = true;
+  }
+  if (mascotBtn) {
+    mascotBtn.setAttribute('data-state','walking');
+    mascotBtn.addEventListener('click', function () {
+      mascotWake();
+      mascotDir = mascotDir * -1;
+      var toRight = mascotDir === 1;
+      mascotBtn.setAttribute('data-direction', toRight ? 'right' : 'left');
+      mascotBtn.classList.toggle('is-to-right', toRight);
+      mascotBtn.classList.toggle('is-to-left', !toRight);
+      var reaction = mascotReactions[mascotReactIdx % mascotReactions.length]; mascotReactIdx++;
+      mascotBtn.setAttribute('data-reaction', reaction);
+      mascotWaveUntil = Date.now() + 1800;
+      mascotBtn.classList.add('is-waving');
+      setTimeout(function(){ mascotBtn.classList.remove('is-waving'); }, 1900);
+      if (mascotBubble) mascotBubble.textContent = mascotLines[mascotLineIdx % mascotLines.length];
+      mascotLineIdx++;
+      touch();
+    });
+    mascotBtn.addEventListener('mouseenter', mascotWake);
+  }
+  document.addEventListener('mousemove', function(e){ mouseNX = (e.clientX / Math.max(1,window.innerWidth)) * 2 - 1; mouseNY = (e.clientY / Math.max(1,window.innerHeight)) * 2 - 1; });
+  setInterval(function () {
+    if (!mascotBtn) return;
+    if (Date.now() - mascotLast > 20000 && Date.now() - lastInteraction > 20000) {
+      mascotBtn.classList.add('is-sleeping'); mascotBtn.setAttribute('data-state','sleeping');
+      if (mascotSleepZ) mascotSleepZ.hidden = false;
+    }
+  }, 1000);
+  ['click','keydown','scroll','touchstart'].forEach(function(ev){ document.addEventListener(ev, function(){ mascotLast = Date.now(); if (mascotBtn && mascotBtn.getAttribute('data-state')==='sleeping') mascotWake(); }, {passive:true}); });
+  if (typeof IntersectionObserver === 'function') {
+    var sectionNames = { demo:'This is his live demo. Type a brief and watch the plan build itself.', agents:'These are his people, and they chat. Ask them anything.', work:'These are his projects. CampusVerse first, then Hash Movies, o1e, Hermes and the daily reports.', skills:'These are his skills, six of them. Web, GoHighLevel, AI, games, Next.js and e-commerce.', experience:'This is his experience: HL Pro Tools, Hashturn and o1e Mortgage.', contact:'This is how you reach him. Book a call, he would love to hear your idea.' };
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && sectionNames[en.target.id] && mascotBubble) {
+          mascotWake(); mascotBubble.textContent = sectionNames[en.target.id];
+          if (mascotBtn) mascotBtn.setAttribute('data-pointing', en.target.id);
+        }
+      });
+    }, {threshold: 0.35});
+    Object.keys(sectionNames).forEach(function(id){ var s=document.getElementById(id); if (s) secObs.observe(s); });
+  }
+  // 3D rig, guarded so the page never breaks if Three.js or WebGL is unavailable
+  try {
+    var canvas = document.getElementById('mascotCanvas');
+    if (window.THREE && canvas) {
+      var renderer = new THREE.WebGLRenderer({canvas: canvas, alpha: true, antialias: true});
+      renderer.setSize(180, 200); renderer.setPixelRatio(1);
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(38, 180/200, 0.1, 100); camera.position.set(0, 1.5, 6.2); camera.lookAt(0, 1.3, 0);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      var key = new THREE.DirectionalLight(0xffffff, 0.7); key.position.set(2,4,4); scene.add(key);
+      function mat(c){ return new THREE.MeshToonMaterial({color: c}); }
+      var skin = mat(0xffe0bd), hairM = mat(0x57a8e8), hairD = mat(0x3b82c4), dressM = mat(0x2b4c9b), whiteM = mat(0xffffff), darkM = mat(0x17202b), accentM = mat(0xe85d3f);
+      var girl = new THREE.Group(); scene.add(girl);
+      var bodyG = new THREE.Group(); girl.add(bodyG);
+      // dress: cone + apron + headband
+      var dress = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.78, 1.05, 20), dressM); dress.position.y = 1.02; bodyG.add(dress);
+      var apron = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.6, 0.72, 20, 1, false, -0.6, 1.2), whiteM); apron.position.set(0, 0.98, 0.06); bodyG.add(apron);
+      var torso = new THREE.Mesh(new THREE.SphereGeometry(0.36, 18, 14), dressM); torso.position.y = 1.58; torso.scale.y = 0.8; bodyG.add(torso);
+      // head group (look, tilt, bow, sleep droop)
+      var headG = new THREE.Group(); headG.position.y = 2.12; bodyG.add(headG);
+      var head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 22, 18), skin); headG.add(head);
+      var hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.5, 22, 18), hairM); hairTop.position.set(0, 0.1, -0.04); hairTop.scale.set(1, 0.88, 1); headG.add(hairTop);
+      var faceCut = new THREE.Mesh(new THREE.SphereGeometry(0.43, 22, 18), skin); faceCut.position.set(0, -0.05, 0.1); headG.add(faceCut);
+      var hairSideL = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.62, 10), hairD); hairSideL.position.set(-0.46, -0.18, 0.02); headG.add(hairSideL);
+      var hairSideR = hairSideL.clone(); hairSideR.position.x = 0.46; headG.add(hairSideR);
+      var band = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.055, 8, 22, Math.PI), whiteM); band.position.set(0, 0.2, 0.02); band.rotation.z = 0; headG.add(band);
+      var eyeGeo = new THREE.SphereGeometry(0.055, 10, 10);
+      var eyeL = new THREE.Mesh(eyeGeo, darkM); eyeL.position.set(-0.17, 0.02, 0.42); eyeL.scale.y = 1.7; headG.add(eyeL);
+      var eyeR = eyeL.clone(); eyeR.position.x = 0.17; headG.add(eyeR);
+      var blushGeo = new THREE.SphereGeometry(0.06, 8, 8);
+      var blushM = mat(0xf6a58e);
+      var bL = new THREE.Mesh(blushGeo, blushM); bL.position.set(-0.3, -0.14, 0.38); bL.scale.set(1.4, 0.6, 0.4); headG.add(bL);
+      var bR = bL.clone(); bR.position.x = 0.3; headG.add(bR);
+      // arms on shoulder pivots
+      function makeArm(side) {
+        var g = new THREE.Group(); g.position.set(0.4 * side, 1.72, 0);
+        var a = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.62, 10), skin); a.position.y = -0.31; g.add(a);
+        var cuff = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), whiteM); cuff.position.y = -0.04; g.add(cuff);
+        bodyG.add(g); return g;
+      }
+      var armL = makeArm(-1), armR = makeArm(1);
+      // legs on hip pivots
+      function makeLeg(side) {
+        var g = new THREE.Group(); g.position.set(0.17 * side, 0.55, 0);
+        var l = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.5, 10), skin); l.position.y = -0.25; g.add(l);
+        var shoe = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), darkM); shoe.position.set(0, -0.52, 0.04); shoe.scale.set(1, 0.6, 1.5); g.add(shoe);
+        bodyG.add(g); return g;
+      }
+      var legL = makeLeg(-1), legR = makeLeg(1);
+      girl.position.y = -1.55;
+      var walkT = 0.15, phase = 0, idleIdx = 0, idleStart = Date.now(), reactStart = 0, lastReact = '';
+      var idleNames = ['blink','tilt','sway','bow','spin','jump','wave'];
+      function ease(t){ return t<0.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
+      var hidden = false;
+      document.addEventListener('visibilitychange', function(){ hidden = document.hidden; });
+      function animate() {
+        requestAnimationFrame(animate);
+        if (hidden) return;
+        var now = Date.now();
+        var sleeping = mascotBtn && mascotBtn.getAttribute('data-state') === 'sleeping';
+        var reacting = now < mascotWaveUntil;
+        if (reacting && !reactStart) { reactStart = now; lastReact = mascotBtn ? (mascotBtn.getAttribute('data-reaction')||'wave') : 'wave'; }
+        if (!reacting) reactStart = 0;
+        phase += sleeping ? 0.008 : 0.09;
+        // walk along track
+        walkT += (sleeping ? 0 : 0.0016) * mascotDir;
+        if (walkT > 1) { walkT = 1; mascotDir = -1; if (mascotBtn) mascotBtn.setAttribute('data-direction','left'); }
+        if (walkT < 0) { walkT = 0; mascotDir = 1; if (mascotBtn) mascotBtn.setAttribute('data-direction','right'); }
+        girl.position.x = -0.95 + walkT * 1.9;
+        girl.position.y = -1.55 + Math.abs(Math.sin(phase)) * 0.06;
+        girl.rotation.y = mascotDir * 0.95;
+        var swing = sleeping ? 0.05 : Math.sin(phase) * 0.55;
+        legL.rotation.x = swing; legR.rotation.x = -swing;
+        armL.rotation.x = -swing * 0.8; armR.rotation.x = swing * 0.8;
+        armL.rotation.z = 0.25; armR.rotation.z = -0.25;
+        dress.scale.x = dress.scale.z = 1 + Math.sin(phase * 0.5) * 0.02;
+        // idle performances rotate every 4s when not walking far / reacting / sleeping
+        var idleName = idleNames[Math.floor(now / 4000) % idleNames.length];
+        if (mascotBtn) mascotBtn.setAttribute('data-idle', sleeping ? 'sleep' : (reacting ? lastReact : idleName));
+        var it = (now % 4000) / 4000, ie = ease(Math.min(1, it * 2)) * (it > 0.5 ? 0 : 1);
+        headG.rotation.z = 0; headG.rotation.x = 0; bodyG.rotation.x = 0; bodyG.position.y = 0;
+        if (!reacting && !sleeping) {
+          if (idleName === 'tilt') headG.rotation.z = Math.sin(it * Math.PI) * 0.22;
+          if (idleName === 'sway') { bodyG.rotation.z = Math.sin(now * 0.004) * 0.07; armL.rotation.z = 0.25 + Math.sin(now*0.004)*0.3; armR.rotation.z = -0.25 - Math.sin(now*0.004)*0.3; }
+          if (idleName === 'bow') { bodyG.rotation.x = Math.sin(Math.min(1,it*1.4) * Math.PI) * 0.38; dress.scale.x = dress.scale.z = 1 + Math.sin(Math.min(1,it*1.4)*Math.PI) * 0.13; }
+          if (idleName === 'spin') girl.rotation.y += it * Math.PI * 2 * 0.12;
+          if (idleName === 'jump') bodyG.position.y = Math.sin(Math.min(1,it*1.6) * Math.PI) * 0.34;
+          if (idleName === 'wave') { armR.rotation.z = -2.4 + Math.sin(now * 0.02) * 0.35; armR.rotation.x = 0; }
+        }
+        if (reacting) {
+          if (lastReact === 'wave') { armR.rotation.z = -2.4 + Math.sin(now * 0.022) * 0.4; armR.rotation.x = 0; }
+          if (lastReact === 'spin') girl.rotation.y += 0.28;
+          if (lastReact === 'jump') bodyG.position.y = Math.abs(Math.sin((now - reactStart) * 0.012)) * 0.3;
+          if (lastReact === 'bow') bodyG.rotation.x = Math.sin(Math.min(1,(now-reactStart)/900) * Math.PI) * 0.4;
+        }
+        if (sleeping) { headG.rotation.x = 0.34 + Math.sin(now * 0.0012) * 0.03; bodyG.rotation.x = 0.1; }
+        // follow visitor: head turns a little toward the mouse
+        headG.rotation.y = Math.max(-0.35, Math.min(0.35, mouseNX * 0.35)) - mascotDir * 0.2;
+        if (!sleeping) headG.rotation.x += Math.max(-0.15, Math.min(0.15, mouseNY * 0.15));
+        // blink: eyes squash briefly every ~3.4s
+        var blink = (now % 3400) > 3250 ? 0.12 : 1;
+        eyeL.scale.y = 1.7 * blink; eyeR.scale.y = 1.7 * blink;
+        hairTop.position.y = 0.1 + Math.abs(Math.sin(phase * 0.5)) * 0.03;
+        renderer.render(scene, camera);
+      }
+      animate();
+      if (mascotBtn) mascotBtn.setAttribute('data-webgl','rendered');
+    } else {
+      throw new Error('three unavailable');
+    }
+  } catch (err) {
+    var fb = document.getElementById('mascotFallback'); if (fb) fb.hidden = false;
+    var cv = document.getElementById('mascotCanvas'); if (cv) cv.style.display = 'none';
+    if (mascotBtn) mascotBtn.setAttribute('data-webgl','fallback');
+  }
 })();

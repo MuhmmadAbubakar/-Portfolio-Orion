@@ -103,7 +103,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:.85r
 .agent-speech{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.3;margin:0 0 .4rem}
 .agent-detail{color:var(--muted);margin:0}
 .agents-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:flex-end}
-.agent{background:none;border:0;font:inherit;cursor:pointer;display:grid;justify-items:center;gap:.25rem;padding:.6rem;border-radius:16px;color:var(--ink);opacity:0;animation:agentPop .6s ease both;animation-delay:var(--delay,0s);transition:transform .25s ease}
+.agent{background:none;border:0;font:inherit;cursor:pointer;display:grid;justify-items:center;gap:.25rem;padding:.6rem;border-radius:16px;color:var(--ink);opacity:0;animation:agentPop .6s ease backwards;animation-delay:var(--delay,0s);transition:transform .25s ease}
 .agent-photo{display:block;width:104px;height:104px;border-radius:50%;overflow:hidden;border:3px solid var(--line);animation:agentBob 3.2s ease-in-out infinite}
 .agent:nth-child(2n) .agent-photo{animation-delay:.5s}
 .agent:nth-child(3n) .agent-photo{animation-delay:1s}
@@ -147,7 +147,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:.85r
 .agent-speech{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.3;margin:0 0 .4rem}
 .agent-detail{color:var(--muted);margin:0}
 .agents-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:flex-end}
-.agent{background:none;border:0;font:inherit;cursor:pointer;display:grid;justify-items:center;gap:.25rem;padding:.6rem;border-radius:16px;color:var(--ink);opacity:0;animation:agentPop .6s ease both;animation-delay:var(--delay,0s);transition:transform .25s ease}
+.agent{background:none;border:0;font:inherit;cursor:pointer;display:grid;justify-items:center;gap:.25rem;padding:.6rem;border-radius:16px;color:var(--ink);opacity:0;animation:agentPop .6s ease backwards;animation-delay:var(--delay,0s);transition:transform .25s ease}
 .agent-photo{display:block;width:104px;height:104px;border-radius:50%;overflow:hidden;border:3px solid var(--line);animation:agentBob 3.2s ease-in-out infinite}
 .agent:nth-child(2n) .agent-photo{animation-delay:.5s}
 .agent:nth-child(3n) .agent-photo{animation-delay:1s}
@@ -172,3 +172,64 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:.85r
   .project-grid,.skills-grid,.two-col,.row{grid-template-columns:1fr}
   h1{font-size:2.5rem}
 }
+
+/* Agents v3: front-and-centre, mini bubbles, chat */
+.agents-row{margin-top:4.2rem;position:relative}
+.agent{position:relative;z-index:1}
+.agent:not(.is-active){transform:scale(.9);opacity:.72}
+.agent.is-active{z-index:3;transform:scale(1.22) translateY(-10px)}
+.agent.is-jumping{animation:agentJump .55s ease}
+.agent:hover .agent-photo{animation:agentWave .6s ease}
+.agent-mini{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) scale(.75);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-size:.78rem;font-weight:600;line-height:1.3;padding:.45rem .6rem;border-radius:10px;width:10.5rem;text-align:center;transition:opacity .2s,transform .2s}
+.agent.is-active .agent-mini{opacity:1;transform:translateX(-50%) scale(1)}
+@keyframes agentJump{0%{transform:scale(1.22) translateY(-10px)}35%{transform:scale(1.3) translateY(-30px)}70%{transform:scale(1.18) translateY(2px)}100%{transform:scale(1.22) translateY(-10px)}}
+@keyframes agentWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}60%{transform:rotate(7deg)}}
+.agent-chat{max-width:44rem;margin:1.6rem auto .4rem;display:grid;gap:.7rem}
+.agent-chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.chat-chip{border:1px solid var(--teal);background:#eefaf7;color:var(--teal-dark);border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.chat-chip:hover{background:var(--teal);color:#fff}
+.agent-chat-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.chat-label{font-weight:700}
+#agentChatInput{flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:.7rem 1rem;font:inherit;background:var(--paper-2)}
+.agent-chat-note{color:var(--muted);font-size:.85rem;text-align:center;margin:0}
+.agent-speech .typing-dot{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--teal);margin:0 .12em;animation:typingBlink 1s infinite}
+.agent-speech .typing-dot:nth-child(2){animation-delay:.2s}.agent-speech .typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes typingBlink{0%,100%{opacity:.25}50%{opacity:1}}
+/* Mascot */
+.mascot-wrap{position:fixed;left:10px;bottom:10px;z-index:60;width:190px;height:230px;pointer-events:none}
+.mascot{pointer-events:auto;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);position:absolute;left:0;bottom:0;display:grid;justify-items:center;gap:.1rem;padding:0}
+.mascot-figure{display:block;animation:mascotTrack 9s ease-in-out infinite;transform-origin:50% 100%}
+.mascot.is-to-right .mascot-figure{animation:none;transform:translateX(58px) scaleX(1);transition:transform 1.6s ease}
+.mascot.is-to-left .mascot-figure{animation:none;transform:translateX(0) scaleX(-1);transition:transform 1.6s ease}
+.mascot-figure svg{animation:mascotBob 1s ease-in-out infinite;overflow:visible}
+.m-hair-back{animation:hairSway 2.2s ease-in-out infinite;transform-origin:60px 30px}
+.m-arm-l{animation:armSwing 1s ease-in-out infinite alternate;transform-origin:36px 82px}
+.m-arm-r{animation:armSwing 1s ease-in-out infinite alternate-reverse;transform-origin:84px 82px}
+.m-leg-l{animation:legSwing 1s ease-in-out infinite alternate;transform-origin:54px 118px}
+.m-leg-r{animation:legSwing 1s ease-in-out infinite alternate-reverse;transform-origin:67px 118px}
+.m-eye{animation:eyeBlink 4.4s infinite;transform-origin:60px 54px}
+.mascot.is-waving .m-arm-r{animation:armWave .45s ease-in-out 3;transform-origin:84px 82px}
+.mascot-bubble{position:absolute;left:0;bottom:calc(100% + 8px);width:11.5rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;font-size:.82rem;line-height:1.35;box-shadow:var(--shadow);opacity:0;transform:scale(.85);pointer-events:none;transition:opacity .25s,transform .25s;text-align:left}
+.mascot.is-waving .mascot-bubble,.mascot:hover .mascot-bubble{opacity:1;transform:scale(1)}
+.mascot-name{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.85rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.05rem .6rem}
+.mascot-wrap:hover .mascot-figure,.mascot-wrap:hover .mascot-figure svg,body.is-chatting .mascot-figure,body.is-chatting .mascot-figure svg{animation-play-state:paused}
+@keyframes mascotTrack{0%{transform:translateX(0) scaleX(1)}44%{transform:translateX(58px) scaleX(1)}50%{transform:translateX(58px) scaleX(-1)}94%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes hairSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+@keyframes armSwing{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+@keyframes legSwing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes armWave{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
+@keyframes eyeBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@media (max-width:680px){.mascot-wrap{width:120px;height:160px;left:4px;bottom:4px}.mascot-figure svg{width:64px;height:92px}.mascot.is-to-right .mascot-figure{transform:translateX(30px) scaleX(1)}@keyframes mascotTrack{0%{transform:translateX(0) scaleX(1)}44%{transform:translateX(30px) scaleX(1)}50%{transform:translateX(30px) scaleX(-1)}94%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}.mascot-bubble{width:9.5rem}}
+@media (prefers-reduced-motion:reduce){.mascot-figure,.mascot-figure svg,.m-hair-back,.m-arm-l,.m-arm-r,.m-leg-l,.m-leg-r,.m-eye{animation:none!important}}
+
+/* Mascot 3D stage */
+.mascot-stage{display:block;width:150px;height:170px}
+#mascotCanvas{display:block;width:150px;height:170px;background:transparent}
+.mascot-fallback{display:grid;place-items:center;width:110px;height:110px;margin:20px auto;border-radius:50%;background:#57a8e8;color:#fff;font-weight:700;text-align:center;padding:.6rem}
+.mascot.is-to-right,.mascot.is-to-left{transform:none}
+@media (max-width:680px){.mascot-stage{width:96px;height:110px}#mascotCanvas{width:96px;height:110px}}
+
+.mascot-sleepz{position:absolute;left:86px;bottom:calc(100% + 44px);font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--teal);font-size:1.05rem;letter-spacing:.2em;animation:sleepFloat 2s ease-in-out infinite}
+@keyframes sleepFloat{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-6px);opacity:1}}
+.mascot.is-sleeping .mascot-bubble{opacity:0}
