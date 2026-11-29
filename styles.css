@@ -116,7 +116,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:.85r
 @keyframes agentPop{from{opacity:0;transform:translateY(26px) scale(.7)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes agentBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.agent,.agent-photo{animation:none;opacity:1}}
-.project-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:1.6rem}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
 .project-card{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;padding:0;cursor:pointer;font:inherit;display:flex;flex-direction:column;transition:transform .15s,border-color .15s,box-shadow .15s}
 .project-card:hover{transform:translateY(-3px)}
 .project-card.is-active{border-color:var(--coral);box-shadow:0 0 0 3px rgba(232,93,63,.22)}
@@ -233,3 +233,5 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:.85r
 .mascot-sleepz{position:absolute;left:86px;bottom:calc(100% + 44px);font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--teal);font-size:1.05rem;letter-spacing:.2em;animation:sleepFloat 2s ease-in-out infinite}
 @keyframes sleepFloat{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-6px);opacity:1}}
 .mascot.is-sleeping .mascot-bubble{opacity:0}
+
+.project-card-link{cursor:pointer}.project-card-link .btn{margin-top:.4rem;justify-self:start}

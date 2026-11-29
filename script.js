@@ -279,6 +279,7 @@
     if (has('book','contact','hire','call','email','work with')) return 'You can hire Abubakar or book a free 30 minute call with the Book a call button at the top of this page, or email him at m.abubakarmughal23@gmail.com. He is based in Multan, Pakistan and works remotely.';
     if (has('library')) return 'The Library is my room in CampusVerse. Students walk in, browse, and meet Layla, that is me, the librarian character Abubakar built into the 3D campus.';
     if (has('cafe','coffee','barista')) return 'The Cafe Bar is Rayan\u2019s corner of CampusVerse. Students can sit, get a coffee and listen to music there between classes. Rayan is the cheerful barista character.';
+    if (has('chess','chessy','itch') || (has('game') && has('made','games','first'))) return 'Chessy is Abubakar\u2019s first released game, and his only game on itch.io so far. Play chess and become Chessy. It is a downloadable game (chess.zip) on his itch.io page: https://abmu2713.itch.io/chessy';
     if (has('game room','games','game')) return 'CampusVerse has a TV and Game Room where students can hang out, and Abubakar also builds web games. Game Development is one of his six skill cards below.';
     if (has('zoom','join a class','join class','course room','class')) return 'Yes. In CampusVerse the Course Rooms hold real Zoom meetings. You join from inside the room with a meeting number and passcode, through the Zoom Meeting SDK.';
     if (has('campusverse','campus','3d')) return 'CampusVerse is Abubakar\u2019s 3D virtual campus, built with Next.js 14, React Three Fiber and Three.js. Students walk a lobby into a Library, Course Rooms, a Cafe Bar and a TV and Game Room, talk to characters like Layla and Rayan, and join real Zoom meetings inside.';
@@ -327,15 +328,17 @@
   document.querySelectorAll('[data-agent]').forEach(function (el) {
     el.addEventListener('click', function () { touch(); selectAgent(el.getAttribute('data-agent')); jumpAgent(el.getAttribute('data-agent')); });
   });
-  var projectAgents = { campusverse: 'layla', hashmovies: 'maya', o1e: 'omar', hermes: 'sana', reports: 'sana' };
+  var projectAgents = { campusverse: 'layla', hashmovies: 'maya', o1e: 'omar', hermes: 'sana', reports: 'sana', chessy: 'rayan' };
   var projectLines = {
     campusverse: 'This is my project: CampusVerse, the 3D campus. Ask me what is in the Library or how classes work.',
     hashmovies: 'This is my project: Hash Movies. Ask me where the ratings come from.',
     o1e: 'This is my project: o1e Mortgage. Ask me about the CRM, pipelines or the dashboard.',
     hermes: 'This is my project: Hermes, the local AI agent. Ask me what it can do.',
-    reports: 'This is also mine: Daily Report Automation. Ask me how the reports post themselves.'
+    reports: 'This is also mine: Daily Report Automation. Ask me how the reports post themselves.',
+    chessy: 'This one is mine to show you: Chessy, Abubakar\u2019s first released game. Play chess and become Chessy. You can play or download it on itch.io: https://abmu2713.itch.io/chessy'
   };
   document.querySelectorAll('[data-project]').forEach(function (card) {
+    card.addEventListener('keydown', function (e) { if ((e.key==='Enter'||e.key===' ') && card.tagName!=='BUTTON') { e.preventDefault(); card.click(); } });
     card.addEventListener('click', function () {
       document.querySelectorAll('[data-project]').forEach(function (c) { c.classList.toggle('is-active', c === card); });
       var k = projectAgents[card.getAttribute('data-project')];
@@ -371,7 +374,8 @@
     'Hello, I am Remi, the site mascot. Talk to the team above, they really chat back.',
     'Psst, the five people above answer questions. Try asking Layla about CampusVerse.',
     'Want to work with Abubakar? The Book a call button at the top is the fastest way.',
-    'Have a look at his projects below. CampusVerse is my favourite, it has a library and a cafe.'
+    'Have a look at his projects below. CampusVerse is my favourite, it has a library and a cafe.',
+    'Did you know Abubakar released his first game? It is called Chessy, on itch.io. Play chess and become Chessy.'
   ];
   var mascotReactions = ['wave','spin','jump','bow'];
   var mascotDir = 1, mascotLineIdx = 0, mascotReactIdx = 0, mascotLast = Date.now(), mascotWaveUntil = 0;

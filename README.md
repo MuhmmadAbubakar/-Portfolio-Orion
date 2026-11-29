@@ -27,6 +27,7 @@ The order matches the main portfolio, most recent first:
 3. o1e Mortgage
 4. Hermes
 5. Daily Report Automation
+6. Chessy, his first released game, on itch.io: https://abmu2713.itch.io/chessy — Play chess and become Chessy (Game Development, Chess). Clicking its card pops up Rayan with a Chessy line, and the agents can answer questions about it in chat.
 
 ## Run it locally
 
