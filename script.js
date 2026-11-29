@@ -222,130 +222,65 @@
   renderTimeline();
   positionPlayhead();
 
-  // 2) Before and after: draggable slider (pointer drag, touch, and range)
-  var compares = {
-    campus: {
-      title: 'CampusVerse: from a flat idea to a place you can walk around',
-      text: 'Before: a list of rooms on a page. After: a 3D lobby with a Library, Course Rooms, Cafe Bar and TV and Game Room, plus characters to talk to and real Zoom meetings you can join from inside a room.',
-      before: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80',
-      beforeAlt: 'Students working together on laptops',
-      after: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1400&q=80',
-      afterAlt: 'A person using a virtual reality headset'
-    },
-    movies: {
-      title: 'Hash Movies: from searching everywhere to one fast movie site',
-      text: 'Before: hunting across sites for a rating and a trailer. After: one fast Astro site with search, trending and top rated films, ratings pulled from TMDB and trailers through YouTube.',
-      before: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80',
-      beforeAlt: 'Film production equipment',
-      after: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80',
-      afterAlt: 'A cinema screen in a dark theatre'
-    },
-    reports: {
-      title: 'Daily Report Automation: from chasing reports to a channel that updates itself',
-      text: 'Before: asking the team for end of day reports one by one. After: a form is submitted and Power Automate posts it to the Daily Report channel in Microsoft Teams on its own.',
-      before: 'https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?auto=format&fit=crop&w=1400&q=80',
-      beforeAlt: 'A desk with a laptop and coffee',
-      after: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1400&q=80',
-      afterAlt: 'A person working on a laptop'
-    }
+  // 2) Human interactive agents: pop up, rotate, and react to cards
+  var agents = {
+    layla: { name: 'Layla, Librarian in the CampusVerse Library', speech: 'Welcome to the Library. Tell me what you are studying and I will find you a quiet corner.', detail: 'Layla looks after the Library in CampusVerse, the 3D campus where students meet, read and join classes.' },
+    rayan: { name: 'Rayan, Barista in the CampusVerse Cafe', speech: 'Coffee is on. Pull up a chair, the Cafe is where the campus slows down.', detail: 'Rayan runs the Cafe Bar in CampusVerse and is the friendly face students meet between classes.' },
+    maya: { name: 'Maya, Movie guide for Hash Movies', speech: 'Looking for something to watch? I will find you a film with a real rating and a trailer.', detail: 'Maya is the face of Hash Movies, the fast movie site with ratings from TMDB and trailers through YouTube.' },
+    omar: { name: 'Omar, Mortgage and CRM guide for o1e', speech: 'No lead gets forgotten on my watch. Pipelines, calendars and follow ups, all in order.', detail: 'Omar stands for the o1e Mortgage work: a clean GoHighLevel CRM and a dashboard the team can follow.' },
+    sana: { name: 'Sana, AI automation guide for Hermes', speech: 'Give me the repetitive work. I will set up the agent and the workflow so it just happens.', detail: 'Sana is the guide to Hermes and the automation work: a local AI agent with 21 tools and 52 skills, plus flows that post daily reports on their own.' }
   };
+  var agentKeys = Object.keys(agents);
+  var agentIndex = 0;
+  var bubbleName = document.getElementById('agentBubbleName');
+  var bubbleSpeech = document.getElementById('agentSpeech');
+  var bubbleDetail = document.getElementById('agentDetail');
+  var agentTimer = null;
 
-  var range = document.getElementById('compareRange');
-  var afterBox = document.getElementById('compareAfter');
-  var handle = document.getElementById('compareHandle');
-  var frame = document.getElementById('compareFrame');
-  var compareTitle = document.getElementById('compareTitle');
-  var compareText = document.getElementById('compareText');
-
-  function setCompare(pct) {
-    pct = Math.max(0, Math.min(100, pct));
-    if (afterBox) afterBox.style.width = pct + '%';
-    if (handle) handle.style.left = pct + '%';
-    if (range) range.value = pct;
-    var afterImg = afterBox ? afterBox.querySelector('img') : null;
-    if (afterImg && frame) afterImg.style.width = frame.offsetWidth + 'px';
-  }
-  if (range) range.addEventListener('input', function () { setCompare(Number(range.value)); });
-  if (frame) {
-    var dragging = false;
-    function fromEvent(e) {
-      var rect = frame.getBoundingClientRect();
-      var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-      setCompare((x / rect.width) * 100);
-    }
-    frame.addEventListener('pointerdown', function (e) { dragging = true; if (frame.setPointerCapture) { try { frame.setPointerCapture(e.pointerId); } catch (err) {} } fromEvent(e); });
-    frame.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
-    frame.addEventListener('pointerup', function () { dragging = false; });
-    frame.addEventListener('pointercancel', function () { dragging = false; });
-    window.addEventListener('resize', function () { setCompare(range ? Number(range.value) : 55); });
-  }
-  document.querySelectorAll('[data-compare]').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var data = compares[chip.getAttribute('data-compare')];
-      if (!data) return;
-      document.querySelectorAll('[data-compare]').forEach(function (c) { c.classList.toggle('is-active', c === chip); });
-      var beforeImg = frame ? frame.querySelector(':scope > img') : null;
-      var afterImg = afterBox ? afterBox.querySelector('img') : null;
-      if (beforeImg) { beforeImg.src = data.before; beforeImg.alt = data.beforeAlt; }
-      if (afterImg) { afterImg.src = data.after; afterImg.alt = data.afterAlt; }
-      if (compareTitle) compareTitle.textContent = data.title;
-      if (compareText) compareText.textContent = data.text;
-      setCompare(55);
+  function selectAgent(key) {
+    var data = agents[key];
+    if (!data) return;
+    agentIndex = agentKeys.indexOf(key);
+    document.querySelectorAll('[data-agent]').forEach(function (el) {
+      var on = el.getAttribute('data-agent') === key;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    if (bubbleName) bubbleName.textContent = data.name;
+    if (bubbleSpeech) bubbleSpeech.textContent = data.speech;
+    if (bubbleDetail) bubbleDetail.textContent = data.detail;
+  }
+  function startAgentRotation() {
+    if (agentTimer) clearInterval(agentTimer);
+    agentTimer = setInterval(function () {
+      agentIndex = (agentIndex + 1) % agentKeys.length;
+      selectAgent(agentKeys[agentIndex]);
+    }, 3000);
+  }
+  document.querySelectorAll('[data-agent]').forEach(function (el) {
+    el.addEventListener('click', function () { selectAgent(el.getAttribute('data-agent')); startAgentRotation(); });
   });
-  setCompare(55);
 
-  // 3a) Clickable project cards, in portfolio order: CampusVerse first
-  var projects = {
-    campusverse: { tag: 'Next.js, 3D Campus', title: 'CampusVerse', text: 'A virtual open world campus for students. Log in, walk around a 3D lobby, see who is online, and step into the Library, Course Rooms, Cafe Bar and TV and Game Room. Layla the librarian and Rayan the barista are there to talk to, and you can join a real Zoom meeting from inside a room.', meta: 'Built with Next.js 14, React Three Fiber and Three.js, with video calls through the Zoom Meeting SDK.', link: 'https://abubakar-mughal.netlify.app/', linkText: 'See it on my main portfolio' },
-    hashmovies: { tag: 'Web Development', title: 'Hash Movies', text: 'A movie discovery website I built from scratch, with search, trending and top rated films, ratings pulled straight from TMDB, and trailers through YouTube. Built with Astro, so it stays fast.', meta: 'Stack: Astro, TMDB API for ratings, YouTube for trailers.', link: 'https://github.com/MuhmmadAbubakar/HASH-Movies', linkText: 'See the code on GitHub' },
-    o1e: { tag: 'GoHighLevel, CRM', title: 'o1e Mortgage', text: 'Work for o1e Mortgage, a loan provider. We built an app called Encompass that pulls the data in and shows each user stats on a dashboard, so the team can see where everything stands.', meta: 'Role: Agency Admin on GoHighLevel, Jan 2025 to Sep 2025.', link: 'https://abubakar-mughal.netlify.app/', linkText: 'See it on my main portfolio' },
-    hermes: { tag: 'Local AI Agent', title: 'Hermes', text: 'An AI agent I run locally with Ollama and Qwen3 5.2B, with 21 tools and 52 skills. It connects to WhatsApp, and when you message it, it looks through its library and tools for the right answer. Everything runs on my own machine.', meta: 'Hermes Agent v0.22.2, Ollama, Qwen3 5.2B, 21 tools, 52 skills.', link: '#skills', linkText: 'See AI skills' },
-    reports: { tag: 'Power Automate, Microsoft Teams', title: 'Daily Report Automation', text: 'Built for Hashturn. A Power Automate workflow in Microsoft Teams that manages clock in and out and time off requests. The moment someone submits their end of day report form, the flow posts it in the team Daily Report channel.', meta: 'Built in the Microsoft Teams and Power Automate environment for the Hashturn team.', link: '#experience', linkText: 'See experience' }
-  };
-  var detailTag = document.getElementById('detailTag');
-  var detailTitle = document.getElementById('detailTitle');
-  var detailText = document.getElementById('detailText');
-  var detailMeta = document.getElementById('detailMeta');
-  var detailLink = document.getElementById('detailLink');
+  // Project cards pop up the related agent
+  var projectAgents = { campusverse: 'layla', hashmovies: 'maya', o1e: 'omar', hermes: 'sana', reports: 'sana' };
   document.querySelectorAll('[data-project]').forEach(function (card) {
     card.addEventListener('click', function () {
-      var data = projects[card.getAttribute('data-project')];
-      if (!data) return;
       document.querySelectorAll('[data-project]').forEach(function (c) { c.classList.toggle('is-active', c === card); });
-      if (detailTag) detailTag.textContent = data.tag;
-      if (detailTitle) detailTitle.textContent = data.title;
-      if (detailText) detailText.textContent = data.text;
-      if (detailMeta) detailMeta.textContent = data.meta;
-      if (detailLink) { detailLink.href = data.link; detailLink.textContent = data.linkText; }
+      selectAgent(projectAgents[card.getAttribute('data-project')]);
+      startAgentRotation();
     });
   });
 
-  // 3b) Clickable skill cards switch the skill preview panel
-  var skills = {
-    web: { tag: 'Preview: Build', title: 'Web Development in practice', text: 'For Hash Movies I built the whole site in Astro, with search, trending lists and clean movie pages that load fast on a phone.', meta: 'Example: Hash Movies and my main portfolio site.' },
-    agents: { tag: 'Preview: Agents', title: 'AI Agents and Automation in practice', text: 'My local agent Hermes runs on my own machine with 21 tools and 52 skills. It browses, works with files, does research and replies on WhatsApp.', meta: 'Example: Hermes, running locally with Ollama and Qwen3 5.2B.' },
-    ghl: { tag: 'Preview: Systems', title: 'GoHighLevel in practice', text: 'At o1e Mortgage and Hashturn I managed CRM, pipelines and sub accounts, and built workflows so follow ups, calendars and conversations stayed in order.', meta: 'Example: o1e Mortgage, Hashturn and HL Pro Tools work.' },
-    games: { tag: 'Preview: Play', title: 'Game Development in practice', text: 'In CampusVerse the campus is a real time 3D space. Doors open as you approach, you can sit, talk to characters and move room to room like a game.', meta: 'Example: CampusVerse, built with React Three Fiber and Three.js.' },
-    nextjs: { tag: 'Preview: Apps', title: 'Next.js and React in practice', text: 'CampusVerse is a Next.js 14 app with React Three Fiber for the 3D world and room pages students move through after logging in.', meta: 'Example: CampusVerse, Next.js 14 and React 18.' },
-    ecommerce: { tag: 'Preview: Sell', title: 'E-commerce Development in practice', text: 'I built a storefront called CoolStore with product listings and search that helps people find what they want quickly.', meta: 'Example: the ecommerce storefront project on my GitHub.' }
-  };
-  var skillTag = document.getElementById('skillDetailTag');
-  var skillTitle = document.getElementById('skillDetailTitle');
-  var skillText = document.getElementById('skillDetailText');
-  var skillMeta = document.getElementById('skillDetailMeta');
+  // Skill cards pop up the related agent
+  var skillAgents = { web: 'maya', agents: 'sana', ghl: 'omar', games: 'rayan', nextjs: 'layla', ecommerce: 'maya' };
   function selectSkill(card) {
-    var data = skills[card.getAttribute('data-skill')];
-    if (!data) return;
     document.querySelectorAll('[data-skill]').forEach(function (c) {
       var on = c === card;
       c.classList.toggle('is-active', on);
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    if (skillTag) skillTag.textContent = data.tag;
-    if (skillTitle) skillTitle.textContent = data.title;
-    if (skillText) skillText.textContent = data.text;
-    if (skillMeta) skillMeta.textContent = data.meta;
+    selectAgent(skillAgents[card.getAttribute('data-skill')]);
+    startAgentRotation();
   }
   document.querySelectorAll('[data-skill]').forEach(function (card) {
     card.addEventListener('click', function () { selectSkill(card); });
@@ -353,4 +288,6 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectSkill(card); }
     });
   });
+  selectAgent('layla');
+  startAgentRotation();
 })();

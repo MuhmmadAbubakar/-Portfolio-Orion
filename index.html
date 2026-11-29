@@ -18,7 +18,7 @@
   </a>
   <nav class="nav" id="nav" aria-label="Main navigation">
     <a href="#demo">Live Demo</a>
-    <a href="#compare">Before and After</a>
+    <a href="#agents">Meet the Team</a>
     <a href="#work">Work</a>
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
@@ -110,41 +110,46 @@
     </div>
   </section>
 
-  <section class="section compare" id="compare">
-    <p class="eyebrow">02 / Before and after</p>
-    <h2>Drag the handle. See the difference.</h2>
-    <p class="section-sub">Pick a project, then drag the slider or use the range control. The left side is the starting point, the right side is the finished result I aim for.</p>
+  <section class="section agents" id="agents">
+    <p class="eyebrow">02 / Meet the team</p>
+    <h2>Meet the people behind the projects.</h2>
+    <p class="section-sub">Five friendly faces from the worlds I build. They pop up one at a time to say hello. Click any of them, or click a project or skill card below, and the related person pops up with their line.</p>
 
-    <div class="chip-row" role="group" aria-label="Choose a project to compare">
-      <button type="button" class="chip compare-chip is-active" data-compare="campus">CampusVerse</button>
-      <button type="button" class="chip compare-chip" data-compare="movies">Hash Movies</button>
-      <button type="button" class="chip compare-chip" data-compare="reports">Daily Reports</button>
-    </div>
-
-    <div class="compare-frame" id="compareFrame">
-      <img class="compare-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" alt="Students working together on laptops" loading="lazy">
-      <div class="compare-after" id="compareAfter">
-        <img class="compare-img" src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1400&q=80" alt="A person using a virtual reality headset" loading="lazy">
+    <div class="agent-stage card">
+      <div class="agent-bubble" id="agentBubble" aria-live="polite">
+        <p class="agent-bubble-name" id="agentBubbleName">Layla, Librarian in the CampusVerse Library</p>
+        <p class="agent-speech" id="agentSpeech">Welcome to the Library. Tell me what you are studying and I will find you a quiet corner.</p>
+        <p class="agent-detail" id="agentDetail">Layla looks after the Library in CampusVerse, the 3D campus where students meet, read and join classes.</p>
       </div>
-      <span class="compare-label label-before">Before</span>
-      <span class="compare-label label-after">After</span>
-      <div class="compare-handle" id="compareHandle" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="agents-row" id="agentsRow">
+        <button type="button" class="agent is-active" data-agent="layla" aria-pressed="true" style="--delay:0s">
+          <span class="agent-photo"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="Portrait of Layla" loading="lazy"></span>
+          <strong>Layla</strong><span>Librarian, CampusVerse</span>
+        </button>
+        <button type="button" class="agent" data-agent="rayan" aria-pressed="false" style="--delay:.12s">
+          <span class="agent-photo"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Portrait of Rayan" loading="lazy"></span>
+          <strong>Rayan</strong><span>Barista, CampusVerse Cafe</span>
+        </button>
+        <button type="button" class="agent" data-agent="maya" aria-pressed="false" style="--delay:.24s">
+          <span class="agent-photo"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80" alt="Portrait of Maya" loading="lazy"></span>
+          <strong>Maya</strong><span>Movie guide, Hash Movies</span>
+        </button>
+        <button type="button" class="agent" data-agent="omar" aria-pressed="false" style="--delay:.36s">
+          <span class="agent-photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Portrait of Omar" loading="lazy"></span>
+          <strong>Omar</strong><span>Mortgage and CRM, o1e</span>
+        </button>
+        <button type="button" class="agent" data-agent="sana" aria-pressed="false" style="--delay:.48s">
+          <span class="agent-photo"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Portrait of Sana" loading="lazy"></span>
+          <strong>Sana</strong><span>AI automation guide, Hermes</span>
+        </button>
       </div>
-    </div>
-    <label class="compare-control" for="compareRange">Compare slider
-      <input type="range" id="compareRange" min="0" max="100" value="55">
-    </label>
-    <div class="compare-caption card">
-      <strong id="compareTitle">CampusVerse: from a flat idea to a place you can walk around</strong>
-      <p id="compareText">Before: a list of rooms on a page. After: a 3D lobby with a Library, Course Rooms, Cafe Bar and TV and Game Room, plus characters to talk to and real Zoom meetings you can join from inside a room.</p>
     </div>
   </section>
 
   <section class="section" id="work">
     <p class="eyebrow">03 / Selected work</p>
-    <h2>Five projects. Click one to open it up.</h2>
-    <p class="section-sub">Each card is a real project. Select a card and the detail panel underneath updates with what it is, what I did and the tools behind it.</p>
+    <h2>Five projects. Click one and meet its person.</h2>
+    <p class="section-sub">Each card is a real project. Select a card and the related team member above pops up with a line about that project.</p>
 
     <div class="project-grid" id="projectGrid">
       <button type="button" class="project-card is-active" data-project="campusverse">
@@ -169,19 +174,12 @@
       </button>
     </div>
 
-    <article class="project-detail card" id="projectDetail" aria-live="polite">
-      <p class="tag" id="detailTag">Next.js, 3D Campus</p>
-      <h3 id="detailTitle">CampusVerse</h3>
-      <p id="detailText">A virtual open world campus for students. Log in, walk around a 3D lobby, see who is online, and step into the Library, Course Rooms, Cafe Bar and TV and Game Room. Layla the librarian and Rayan the barista are there to talk to, and you can join a real Zoom meeting from inside a room.</p>
-      <p class="detail-meta" id="detailMeta">Built with Next.js 14, React Three Fiber and Three.js, with video calls through the Zoom Meeting SDK.</p>
-      <a class="text-link" id="detailLink" href="https://abubakar-mughal.netlify.app/" target="_blank" rel="noopener">See it on my main portfolio</a>
-    </article>
   </section>
 
   <section class="section" id="skills">
     <p class="eyebrow">04 / Skills</p>
     <h2>What I work with.</h2>
-    <p class="section-sub">Six areas cover most of my work. Websites first, then the systems and AI that keep them running. Click any skill card and the preview panel underneath switches to that skill.</p>
+    <p class="section-sub">Six areas cover most of my work. Websites first, then the systems and AI that keep them running. Click any skill card and the related team member above pops up with a line about that skill.</p>
     <div class="skills-grid">
       <article class="skill card skill-card is-active" data-skill="web" tabindex="0" role="button" aria-pressed="true" aria-label="Show Web Development preview"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Web Development</h3><p>Websites and web apps that look good, load fast and work well on every screen.</p><p class="tags">HTML, CSS, JavaScript, TypeScript, Astro</p></article>
       <article class="skill card skill-card" data-skill="agents" tabindex="0" role="button" aria-pressed="false" aria-label="Show AI Agents and Automation preview"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><h3>AI Agents and Automation</h3><p>Agentic AI and automation that take on multi step work, so people spend less time on repetitive tasks.</p><p class="tags">Agentic AI, Hermes, Grok, Muse AI, RPA</p></article>
@@ -190,12 +188,6 @@
       <article class="skill card skill-card" data-skill="nextjs" tabindex="0" role="button" aria-pressed="false" aria-label="Show Next.js and React preview"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-11 4 7 2-3 4 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><h3>Next.js and React</h3><p>Modern web apps built with Next.js and React, with project pages and more than one language.</p><p class="tags">Next.js 14, React 18</p></article>
       <article class="skill card skill-card" data-skill="ecommerce" tabindex="0" role="button" aria-pressed="false" aria-label="Show E-commerce Development preview"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2l2.4 11h10.4l2-8H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg><h3>E-commerce Development</h3><p>Online stores and shopping experiences, with product listings and search that help people find what they want.</p><p class="tags">Storefronts, Product search</p></article>
     </div>
-    <article class="project-detail card" id="skillDetail" aria-live="polite">
-      <p class="tag" id="skillDetailTag">Preview: Build</p>
-      <h3 id="skillDetailTitle">Web Development in practice</h3>
-      <p id="skillDetailText">For Hash Movies I built the whole site in Astro, with search, trending lists and clean movie pages that load fast on a phone.</p>
-      <p class="detail-meta" id="skillDetailMeta">Example: Hash Movies and my main portfolio site.</p>
-    </article>
   </section>
 
   <section class="section" id="experience">
