@@ -13,18 +13,17 @@ var WAYPOINTS=[
  {key:'experience',label:'Experience',eyebrow:'08 / Experience',title:'The work behind the skills.',tag:'HL Pro Tools, Hashturn, o1e Mortgage',body:'HL Pro Tools, Technical Expert, Nov 2025 to Nov 2026: helping people understand issues, fix workflows, and get the most from GoHighLevel. Hashturn, Senior Website Developer and RPA Automation Expert, Oct 2024 to Oct 2025: website development, RPA automation and agentic AI, GoHighLevel workflows, CRM and pipelines. o1e Mortgage, Agency Admin, Jan 2025 to Sep 2025: CRM, pipelines and sub accounts, workflows, follow ups, calendars and conversations.',note:'Certificates and Education are in All details as text: Coursera Feb 2025 certificate, IBM SkillsBuild course completions, UCP Bachelor of Computer Science 2024 to Present.',color:0x4ade80,actions:[]},
  {key:'contact',label:'Contact',eyebrow:'09 / Contact',title:'Work with me.',tag:'Multan, Pakistan, working remotely',body:'I build the site, set up the systems, and keep everything running. Based in Multan, Pakistan, working remotely. Email me at m.abubakarmughal23@gmail.com, book a 30 minute call, or find me on LinkedIn and GitHub.',note:'Book a call, he would love to hear your idea.',color:0xffd60a,actions:[['Book a call','https://calendly.com/abubakarmughal1401/30min'],['Email me','mailto:m.abubakarmughal23@gmail.com'],['LinkedIn','https://www.linkedin.com/in/muhammadabubakarmughal'],['GitHub','https://github.com/MuhmmadAbubakar']]}
 ];
-var panel={eyebrow:document.getElementById('wpEyebrow'),title:document.getElementById('wpTitle'),tag:document.getElementById('wpTag'),body:document.getElementById('wpBody'),note:document.getElementById('wpNote'),actions:document.getElementById('wpActions')};
+var stopLabel=document.getElementById('stopLabel');
 var dotsWrap=document.getElementById('waypointDots'); var dots=[];
-WAYPOINTS.forEach(function(w,i){var b=document.createElement('button');b.type='button';b.textContent=String(i);b.title=w.label;b.setAttribute('aria-label','Fly to '+w.label);b.addEventListener('click',function(){jumpTo(i);});dotsWrap.appendChild(b);dots.push(b);});
+WAYPOINTS.forEach(function(w,i){var b=document.createElement('button');b.type='button';b.textContent=String(i);b.title=w.label;b.setAttribute('aria-label','Jump to '+w.label+' on the carpet');b.addEventListener('click',function(){jumpTo(i);});dotsWrap.appendChild(b);dots.push(b);});
 var allList=document.getElementById('allDetailsList');
 if(allList){WAYPOINTS.slice(1,7).forEach(function(w){var h=document.createElement('h3');h.textContent=w.title;var p=document.createElement('p');p.textContent=w.tag+'. '+w.body+' '+w.note;allList.appendChild(h);allList.appendChild(p);});}
 var current=-1;
-function setWaypoint(i){if(i===current)return;current=i;var w=WAYPOINTS[i];panel.eyebrow.textContent=w.eyebrow;panel.title.textContent=w.title;panel.tag.textContent=w.tag;panel.body.textContent=w.body;panel.note.textContent=w.note;panel.actions.innerHTML='';w.actions.forEach(function(a){var link=document.createElement('a');link.className='btn btn-accent btn-small';link.href=a[1];link.textContent=a[0];if(a[1].indexOf('http')===0){link.target='_blank';link.rel='noopener';}panel.actions.appendChild(link);});dots.forEach(function(d,j){d.classList.toggle('is-active',j===i);});}
+function setWaypoint(i){if(i===current)return;current=i;var w=WAYPOINTS[i];if(stopLabel)stopLabel.textContent=(i===0?'Start: ':'Stop '+i+': ')+w.title;dots.forEach(function(d,j){d.classList.toggle('is-active',j===i);});}
 function jumpTo(i){var max=document.documentElement.scrollHeight-window.innerHeight;var target=i/(WAYPOINTS.length-1);window.scrollTo({top:max*target,behavior:'smooth'});autoProgress=target;}
 var showAllBtn=document.getElementById('showAll');var allDetails=document.getElementById('allDetails');
 if(showAllBtn&&allDetails){showAllBtn.addEventListener('click',function(){allDetails.hidden=!allDetails.hidden;if(!allDetails.hidden)allDetails.scrollIntoView({behavior:'smooth'});});}
-// Flight state: progress 0..1 from scroll, or auto-fly advancing it
-var auto=false,autoProgress=0,lastScrollProgress=0;
+var auto=false,autoProgress=0;
 var toggle=document.getElementById('flyToggle');var speedInput=document.getElementById('flySpeed');
 function setAuto(v){auto=v;if(toggle){toggle.textContent=auto?'Pause':'Fly';toggle.setAttribute('aria-pressed',auto?'true':'false');}if(auto)autoProgress=currentProgress();}
 if(toggle)toggle.addEventListener('click',function(){setAuto(!auto);});
@@ -32,32 +31,72 @@ var restart=document.getElementById('restartFly');if(restart)restart.addEventLis
 function scrollProgress(){var max=document.documentElement.scrollHeight-window.innerHeight;return max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;}
 function currentProgress(){return auto?autoProgress:scrollProgress();}
 var progressBar=document.getElementById('flyProgress');
-var mouseX=0,mouseY=0;window.addEventListener('pointermove',function(e){mouseX=(e.clientX/window.innerWidth-0.5)*2;mouseY=(e.clientY/window.innerHeight-0.5)*2;});
+var mouseX=0;window.addEventListener('pointermove',function(e){mouseX=(e.clientX/window.innerWidth-0.5)*2;});
 window.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='PageDown'){autoProgress=Math.min(1,currentProgress()+0.06);if(!auto)setAuto(true);}if(e.key==='ArrowUp'||e.key==='PageUp'){autoProgress=Math.max(0,currentProgress()-0.06);if(!auto)setAuto(true);}});
-var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduced) speedInput.value='3';
-// Three.js fly-through
-var GAP=60,camera,scene,renderer,gates=[];
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduced&&speedInput) speedInput.value='3';
+// ---- Red carpet scene, built like the reference: a long carpet receding
+// along the Z axis on a dark ground, content laid flat ON the carpet,
+// project titles standing beside the carpet at each stop.
+var GAP=64,CARPET_W=18,camera,scene,renderer,signs=[];
+function wrapText(ctx,text,x,y,maxW,lineH,maxLines){var words=text.split(' '),line='',lines=0;for(var n=0;n<words.length;n++){var test=line?line+' '+words[n]:words[n];if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lineH;lines++;if(lines>=maxLines)return y;line=words[n];}else{line=test;}}if(line&&lines<maxLines){ctx.fillText(line,x,y);y+=lineH;}return y;}
+function panelTexture(w){
+ var c=document.createElement('canvas');c.width=900;c.height=1280;var x=c.getContext('2d');
+ x.fillStyle='#fff8ee';x.fillRect(0,0,900,1280);
+ x.strokeStyle='#c8102e';x.lineWidth=10;x.strokeRect(18,18,864,1244);
+ x.strokeStyle='#d4af37';x.lineWidth=3;x.strokeRect(38,38,824,1204);
+ x.fillStyle='#c8102e';x.font='700 44px Inter, sans-serif';x.fillText(w.eyebrow.toUpperCase(),70,130);
+ x.fillStyle='#141414';x.font='700 92px "Space Grotesk", Inter, sans-serif';
+ var y=wrapText(x,w.title,70,250,760,100,2);
+ x.fillStyle='#7a0c1e';x.font='600 40px Inter, sans-serif';y=wrapText(x,w.tag,70,y+30,760,52,3);
+ x.fillStyle='#262626';x.font='400 42px Inter, sans-serif';y=wrapText(x,w.body,70,y+36,760,58,11);
+ x.fillStyle='#555';x.font='italic 400 36px Inter, sans-serif';wrapText(x,w.note,70,Math.min(y+30,1130),760,50,3);
+ var t=new THREE.CanvasTexture(c);return t;
+}
+function titleTexture(text,side){
+ var c=document.createElement('canvas');c.width=1400;c.height=300;var x=c.getContext('2d');
+ x.clearRect(0,0,1400,300);
+ x.fillStyle='#d4af37';x.fillRect(side<0?0:1150,238,250,10);
+ x.fillStyle='#ffffff';x.font='700 118px "Space Grotesk", Inter, sans-serif';x.textAlign=side<0?'left':'right';
+ x.fillText(text,side<0?0:1400,170);
+ var t=new THREE.CanvasTexture(c);return t;
+}
 function initThree(){
  if(!window.THREE) return false;
  var canvas=document.getElementById('flyCanvas');
- try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false});}catch(e){return false;}
+ try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});}catch(e){return false;}
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(window.innerWidth,window.innerHeight);
- scene=new THREE.Scene();scene.background=new THREE.Color(0x040816);scene.fog=new THREE.FogExp2(0x040816,0.012);
- camera=new THREE.PerspectiveCamera(72,window.innerWidth/window.innerHeight,0.1,600);
- scene.add(new THREE.AmbientLight(0x8899ff,0.7));
- // starfield / particles tunnel
- var N=1400,pos=new Float32Array(N*3);
- for(var i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*90;pos[i*3+1]=(Math.random()-0.5)*60;pos[i*3+2]=-Math.random()*(WAYPOINTS.length*GAP+80)+20;}
- var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
- scene.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0xbcd2ff,size:0.55})));
- // gates + floating panels for each waypoint
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x060606);scene.fog=new THREE.Fog(0x060606,60,240);
+ camera=new THREE.PerspectiveCamera(68,window.innerWidth/window.innerHeight,0.1,800);
+ scene.add(new THREE.AmbientLight(0xffffff,0.75));
+ var sun=new THREE.DirectionalLight(0xfff2d9,0.9);sun.position.set(6,30,10);scene.add(sun);
+ var total=(WAYPOINTS.length-1)*GAP;
+ // dark ground either side of the carpet
+ var ground=new THREE.Mesh(new THREE.PlaneGeometry(300,total+220),new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:1}));
+ ground.rotation.x=-Math.PI/2;ground.position.set(0,-0.08,-total/2+10);scene.add(ground);
+ // the carpet itself, unrolled along -Z, with gold edges
+ var carpet=new THREE.Mesh(new THREE.PlaneGeometry(CARPET_W,total+120),new THREE.MeshStandardMaterial({color:0xa50024,roughness:0.92}));
+ carpet.rotation.x=-Math.PI/2;carpet.position.set(0,0,-total/2+16);scene.add(carpet);
+ [-1,1].forEach(function(s){var trim=new THREE.Mesh(new THREE.PlaneGeometry(0.7,total+120),new THREE.MeshStandardMaterial({color:0xd4af37,emissive:0x6b5310,roughness:0.5}));trim.rotation.x=-Math.PI/2;trim.position.set(s*(CARPET_W/2-0.6),0.02,-total/2+16);scene.add(trim);});
+ // the roll the carpet came off, at the start
+ var roll=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,CARPET_W,28),new THREE.MeshStandardMaterial({color:0x7e001a,roughness:0.85}));
+ roll.rotation.z=Math.PI/2;roll.position.set(0,2.4,15);scene.add(roll);
+ // faint white line-drawn blocks either side, like sketches in the dark
+ for(var gz=20;gz>-total-40;gz-=16){[-1,1].forEach(function(s){var h=5+((gz*7*s)%9+9)%9;var box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(7,h,7)),new THREE.LineBasicMaterial({color:0x8a8a8a,transparent:true,opacity:0.4}));box.position.set(s*(17+((gz*3)%5+5)%5),h/2,gz);scene.add(box);});}
  WAYPOINTS.forEach(function(w,i){
    var z=-i*GAP;
-   var gate=new THREE.Mesh(new THREE.TorusGeometry(11,0.45,12,48),new THREE.MeshBasicMaterial({color:w.color}));
-   gate.position.set(0,0,z);scene.add(gate);gates.push(gate);
-   for(var k=0;k<7;k++){var box=new THREE.Mesh(new THREE.BoxGeometry(3.2,2,0.35),new THREE.MeshStandardMaterial({color:w.color,emissive:w.color,emissiveIntensity:0.25,metalness:0.3,roughness:0.4}));
-     var side=k%2===0?-1:1;box.position.set(side*(14+Math.random()*7),(Math.random()-0.5)*14,z-6-Math.random()*22);box.rotation.y=side*0.5;scene.add(box);gates.push(box);}
-   var light=new THREE.PointLight(w.color,1.1,55);light.position.set(0,4,z-4);scene.add(light);
+   // gold line across the carpet marking the stop
+   var line=new THREE.Mesh(new THREE.PlaneGeometry(CARPET_W,0.55),new THREE.MeshBasicMaterial({color:0xd4af37}));
+   line.rotation.x=-Math.PI/2;line.position.set(0,0.03,z+9);scene.add(line);
+   // the project's full details, laid flat ON the carpet
+   var panel=new THREE.Mesh(new THREE.PlaneGeometry(13.5,19.5),new THREE.MeshBasicMaterial({map:panelTexture(w)}));
+   panel.rotation.x=-Math.PI/2;panel.position.set(0,0.06,z-3);scene.add(panel);
+   // its title, standing beside the carpet, alternating sides along Z
+   var side=i%2===0?-1:1;
+   var sign=new THREE.Mesh(new THREE.PlaneGeometry(15,3.2),new THREE.MeshBasicMaterial({map:titleTexture(w.title,side),transparent:true,side:THREE.DoubleSide}));
+   sign.position.set(side*(CARPET_W/2+7.6),3.4,z+7);scene.add(sign);signs.push(sign);
+   var post=new THREE.Mesh(new THREE.BoxGeometry(0.28,3.4,0.28),new THREE.MeshStandardMaterial({color:0xd4af37}));
+   post.position.set(side*(CARPET_W/2+1.2),1.7,z+7);scene.add(post);
+   var light=new THREE.PointLight(0xffd98a,0.55,42);light.position.set(0,7,z);scene.add(light);
  });
  window.addEventListener('resize',function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
  return true;
@@ -71,11 +110,8 @@ function frame(){
  if(progressBar)progressBar.style.width=(smooth*100).toFixed(1)+'%';
  if(has3D&&renderer&&scene&&camera){
    var total=(WAYPOINTS.length-1)*GAP;
-   camera.position.z=8-smooth*(total+18);
-   camera.position.x=mouseX*3.2; camera.position.y=-mouseY*2.2;
-   camera.lookAt(mouseX*5,-mouseY*3,camera.position.z-20);
-   camera.rotation.z+=mouseX*0.04;
-   gates.forEach(function(g,i){g.rotation.z+=0.0015+(i%3)*0.0006;});
+   camera.position.set(mouseX*2.4,8.6,13-smooth*(total+13));
+   camera.lookAt(mouseX*4,1.2,camera.position.z-26);
    renderer.render(scene,camera);
  }
 }

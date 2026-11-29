@@ -1,18 +1,17 @@
-# Portfolio — 3D Fly-Through
+# Portfolio — Red Carpet Fly-Through
 
-A 3D fly-through portfolio site for Abubakar Mughal, Web Developer and Automation Expert.
+A 3D fly-through portfolio for Abubakar Mughal, Web Developer and Automation Expert, built like the reference Abubakar sent on 2026-11-29: a long carpet receding in perspective on a dark ground, everything laid out on the carpet, titles standing beside the carpet along the path.
 
-This version replaces the previous Orion-style layout completely: no demo timeline, no agents, no mascot, no sliders or cards. The whole page is one 3D flight.
+This version replaces the space tunnel version. There is no centre glass panel, no starfield, no gates.
 
 ## How it works
 
-- A fixed Three.js canvas fills the screen: a starfield tunnel with a glowing ring gate and floating panels for each waypoint, each in its own colour.
-- Scroll to fly forward (the page is tall on purpose), or press **Fly** for auto flight, with a speed slider, Pause, and Restart.
-- Moving the mouse steers the camera. Arrow keys / Page Up / Page Down nudge the flight when auto fly is on.
-- The centre panel shows the full details of the waypoint you are passing, and the dots on the right jump straight to a waypoint.
-- **All details as text** opens a plain text version with every project, skill, experience, certificate and education detail, which is also the fallback if WebGL is unavailable.
+- A fixed Three.js canvas fills the screen. A deep red carpet with gold edges unrolls along the Z axis from a carpet roll at the start, on near-black ground with faint white line-drawn blocks either side, like sketches in the dark.
+- Scroll to travel down the carpet, or press **Fly** for auto travel, with a speed slider, Pause, and Restart. The mouse steers slightly, arrow keys nudge the travel.
+- At each stop there is a gold line across the carpet, the project's full details laid flat ON the carpet as a printed sheet you fly over, and the project title standing on a sign beside the carpet, alternating left and right along the Z axis, as in the reference.
+- The bottom bar is solid, not glass: it shows the current stop name and the controls. **All details as text** opens every detail in plain text, which is also the fallback if WebGL is unavailable.
 
-## Waypoints, in order
+## Stops on the carpet, in order
 
 1. Start — Abubakar Mughal intro
 2. CampusVerse — Next.js 14, React Three Fiber, Three.js, Zoom Meeting SDK; Library, Course Rooms, Cafe Bar, TV and Game Room; Layla and Rayan
@@ -22,12 +21,12 @@ This version replaces the previous Orion-style layout completely: no demo timeli
 6. Daily Report Automation — Power Automate in Microsoft Teams at Hashturn, EOD forms posted to the Daily Report channel, shifts and time off in the same system
 7. Chessy — first released game, Play chess and become Chessy, on itch.io: https://abmu2713.itch.io/chessy
 8. Skills — Web Development, AI Agents and Automation, GoHighLevel, Game Development, Next.js and React, E-commerce Development
-9. Experience — HL Pro Tools, Hashturn, o1e Mortgage (full details in the text view, plus certificates and education)
+9. Experience — HL Pro Tools, Hashturn, o1e Mortgage, plus certificates and education in the text view
 10. Contact — Multan, Pakistan, Calendly, email, LinkedIn, GitHub
 
 ## Files
 
-- `index.html`, `styles.css`, `script.js` (Three.js r128 from cdnjs, no build step)
+- `index.html`, `styles.css`, `script.js` (Three.js r128 from cdnjs, panel and title textures drawn in code on canvas, no build step, no Canva)
 
 ## Run it locally
 
@@ -39,4 +38,4 @@ Then visit http://localhost:8000 — scroll, or press Fly.
 
 ## Live
 
-Repo: MuhmmadAbubakar/-Portfolio-Orion (note the leading hyphen in the repo name). Netlify: https://portfolio-orion.netlify.app/ — this 3D version is built locally first and pushed only on Abubakar's go-ahead.
+Repo: MuhmmadAbubakar/-Portfolio-Orion (note the leading hyphen in the repo name). Netlify: https://portfolio-orion.netlify.app/ — this red carpet version is built locally first and pushed only on Abubakar's go-ahead.
