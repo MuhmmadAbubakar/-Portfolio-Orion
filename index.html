@@ -3,52 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abubakar Mughal: Web Developer and Automation Expert — Red Carpet Fly-Through</title>
-<meta name="description" content="Red carpet fly-through portfolio of Abubakar Mughal, Web Developer and Automation Expert. Travel down the carpet through CampusVerse, Hash Movies, o1e Mortgage, Hermes, Daily Report Automation and Chessy, with every project laid out on the carpet.">
+<title>Abubakar Mughal: Web Developer and Automation Expert — The Portfolio House</title>
+<meta name="description" content="A portfolio built as a 3D house for Abubakar Mughal, Web Developer and Automation Expert. Hash Movies plays on the living room TV, CampusVerse runs on the office computer, skills are served in the kitchen, and certificates and education hang beside the library in the office, next to a clickable GitHub trophy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<canvas id="flyCanvas" aria-hidden="true"></canvas>
+<canvas id="houseCanvas" aria-hidden="true"></canvas>
 <div class="fallback-bg" aria-hidden="true"></div>
 
-<header class="hud hud-top">
-  <a class="brand" href="#start">Abubakar Mughal</a>
-  <span class="hud-title">The Red Carpet Portfolio</span>
-  <a class="btn btn-small btn-accent" href="https://calendly.com/abubakarmughal1401/30min" target="_blank" rel="noopener">Book a call</a>
-</header>
-
-<main id="start">
-  <p class="start-hint">Scroll to walk the carpet, or press Fly. Every project is laid out on the carpet ahead of you, with its title standing beside the carpet as you arrive.</p>
-
-  <nav class="dots" id="waypointDots" aria-label="Jump to a stop on the carpet"></nav>
+<main>
+  <p class="room-hint" id="roomHint">Welcome to my house. Walk room to room with the buttons below or the arrow keys. Hash Movies is playing on the living room TV, CampusVerse is open on the office computer, and the gold GitHub trophy in the office is clickable.</p>
 
   <div class="hud hud-bottom">
-    <strong class="stop-label" id="stopLabel">Start: Abubakar Mughal</strong>
-    <button type="button" class="btn btn-accent" id="flyToggle" aria-pressed="false">Fly</button>
-    <button type="button" class="btn btn-ghost" id="restartFly">Restart</button>
-    <label class="speed">Speed <input type="range" id="flySpeed" min="2" max="20" value="8"></label>
-    <div class="progress" aria-hidden="true"><span id="flyProgress"></span></div>
+    <button type="button" class="btn btn-ghost" id="prevRoom">Previous</button>
+    <strong class="room-label" id="roomLabel">Entrance Hall</strong>
+    <button type="button" class="btn btn-accent" id="nextRoom">Next room</button>
+    <nav class="room-nav" id="roomNav" aria-label="Go to a room"></nav>
     <button type="button" class="btn btn-ghost" id="showAll">All details as text</button>
+    <a class="btn btn-ghost" href="https://calendly.com/abubakarmughal1401/30min" target="_blank" rel="noopener">Book a call</a>
   </div>
 
   <section class="all-details" id="allDetails" hidden>
-    <h2>All project details</h2>
-    <div id="allDetailsList"></div>
-    <h2>Skills</h2>
+    <button type="button" class="btn btn-ghost close-details" id="hideAll">Close</button>
+    <h2>Projects</h2>
+    <div id="projectList"></div>
+    <h2>Skills, as served in the kitchen</h2>
     <p>Web Development: HTML, CSS, JavaScript, TypeScript, Astro. Websites and web apps that look good, load fast and work well on every screen.</p>
     <p>AI Agents and Automation: Agentic AI, Hermes, Grok, Muse AI, RPA. Multi step work taken on by agents and automation, so people spend less time on repetitive tasks.</p>
     <p>GoHighLevel: CRM, Pipelines, Calendars, Workflows. CRM, pipelines and calendars, plus workflows and AI automation inside GoHighLevel.</p>
     <p>Game Development: interactive and web games, playful experiences on the web.</p>
     <p>Next.js and React: Next.js 14, React 18. Modern web apps, project pages and more than one language.</p>
     <p>E-commerce Development: storefronts and product search, online stores that help people find what they want.</p>
-    <h2>Experience</h2>
+    <h2>Experience, as hung in the entrance hall</h2>
     <p>HL Pro Tools, Technical Expert, Nov 2025 to Nov 2026. Technical Expert in the HighLevel ecosystem, helping people understand issues, fix workflows, and get the most from their GoHighLevel setup.</p>
     <p>Hashturn, Senior Website Developer and RPA Automation Expert, Oct 2024 to Oct 2025. Website development, RPA automation and agentic AI. GoHighLevel workflows, CRM and pipelines, and AI automation so follow ups and bookings happen reliably.</p>
     <p>o1e Mortgage, Agency Admin, Jan 2025 to Sep 2025, 8 months. Managing the CRM, pipelines and sub accounts, building and fixing workflows, and keeping follow ups, calendars and conversations in order.</p>
-    <h2>Certificates and Education</h2>
+    <h2>Certificates and Education, as hung in the office</h2>
     <p>Coursera, February 2025, Certificate: Build a Website using an API with HTML, JavaScript, and JSON.</p>
     <p>IBM SkillsBuild, course completions: Introduction to Artificial Intelligence, 20 November 2026, 1 hour; AI Fundamentals Glossary, 2026. Course completions are labelled as course completions, not certificates.</p>
     <p>University of Central Punjab, Bachelor of Computer Science, 2024 to Present. Vice President of the IT Society.</p>
@@ -57,12 +50,7 @@
     <h2>Contact</h2>
     <p>Based in Multan, Pakistan, working remotely. Email: m.abubakarmughal23@gmail.com. <a href="https://calendly.com/abubakarmughal1401/30min" target="_blank" rel="noopener">Book a call</a>, <a href="https://www.linkedin.com/in/muhammadabubakarmughal" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://github.com/MuhmmadAbubakar" target="_blank" rel="noopener">GitHub</a>, <a href="https://abubakar-mughal.netlify.app/" target="_blank" rel="noopener">Main portfolio</a>.</p>
   </section>
-  <div class="scroll-space" aria-hidden="true"></div>
 </main>
-
-<footer class="site-footer">
-  <p><strong>Abubakar Mughal</strong> Web Developer and Automation Expert, Multan, Pakistan. Copyright <span id="year">2026</span> Abubakar Mughal.</p>
-</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="script.js"></script>

@@ -1,119 +1,179 @@
 (function(){
 "use strict";
-var year=document.getElementById('year'); if(year) year.textContent=new Date().getFullYear();
-var WAYPOINTS=[
- {key:'start',label:'Start',eyebrow:'Start',title:'Give me a rough idea. I will turn it into a working site.',tag:'Web Development, Automation, AI',body:'Hello, I am Abubakar Mughal. I build websites and web apps that look good and work well. I also set up automation and AI that follow up, book appointments, and keep business systems clean. GoHighLevel is one of the platforms I work with every day.',note:'Based in Multan, Pakistan, working remotely. Experience across Hashturn, o1e Mortgage and HL Pro Tools.',color:0xffd60a,actions:[['Book a call','https://calendly.com/abubakarmughal1401/30min'],['Main portfolio','https://abubakar-mughal.netlify.app/']]},
- {key:'campusverse',label:'CampusVerse',eyebrow:'01 / Project',title:'CampusVerse',tag:'Next.js, 3D Campus — Next.js 14, React Three Fiber, Three.js, Zoom Meeting SDK',body:'A virtual open-world 3D campus for students, with a central lobby and rooms around it: Library, Course Rooms, Cafe Bar, and TV and Game Room. Students walk around in 3D, meet Layla the librarian in the Library and Rayan the barista in the Cafe Bar and talk to them, doors open on approach, and they can sit, have coffee, listen to music, and join real Zoom meetings by number and passcode inside the rooms.',note:'A 3D lobby with Library, Course Rooms, Cafe Bar and TV and Game Room, characters to talk to, and Zoom meetings inside the rooms.',color:0x38bdf8,actions:[]},
- {key:'hashmovies',label:'Hash Movies',eyebrow:'02 / Project',title:'Hash Movies',tag:'Web Development — Astro, TMDB, YouTube',body:'Movie search with live ratings and trailers. I built the site with Astro. Search and trending lists are fast, ratings come directly from TMDB, and trailers play through YouTube. The API key itself is never put on the site.',note:'Maya is its guide in the earlier version: a fast movie site with ratings from TMDB and trailers through YouTube.',color:0xf472b6,actions:[]},
- {key:'o1e',label:'o1e Mortgage',eyebrow:'03 / Project',title:'o1e Mortgage',tag:'GoHighLevel, CRM — Agency Admin, Jan 2025 to Sep 2025',body:'A dashboard that keeps loan work easy to follow. At o1e Mortgage I was Agency Admin: managing the CRM, pipelines and sub accounts, building and fixing workflows, and keeping follow ups, calendars and conversations in order. I also built an Encompass app that pulls loan data into a dashboard with user stats.',note:'No lead gets forgotten: a clean GoHighLevel CRM and a dashboard the team can follow.',color:0x34d399,actions:[]},
- {key:'hermes',label:'Hermes',eyebrow:'04 / Project',title:'Hermes',tag:'Local AI Agent — Hermes Agent, Ollama, Qwen, 21 tools, 52 skills',body:'My local AI agent with 21 tools and 52 skills, running on my own PC. Hermes Agent with Ollama and a Qwen model. It works from its library and can even reply on WhatsApp.',note:'Give it the repetitive work: a local agent that runs on my own machine, not in someone else\u2019s cloud.',color:0xa78bfa,actions:[]},
- {key:'reports',label:'Daily Reports',eyebrow:'05 / Project',title:'Daily Report Automation',tag:'Power Automate, Microsoft Teams — at Hashturn',body:'End of day reports posted for the team, automatically. A Power Automate flow in Microsoft Teams: a team member submits the end of day form, Power Automate picks it up straight away, and the report posts itself in the Daily Report channel. No chasing, no copy and paste, no missed reports. Shifts, clock in and out, and time off requests live in the same system.',note:'The Daily Report channel in the HashAcademy team, with shifts and time off in the same environment.',color:0xfb923c,actions:[]},
- {key:'chessy',label:'Chessy',eyebrow:'06 / Project',title:'Chessy',tag:'Game Development, Chess — first released game, on itch.io',body:'His first released game. Play chess and become Chessy. It is a downloadable game (chess.zip, 12 MB) on itch.io, status Released, and his only game on itch.io so far. He notes he built his first game and will add patch updates later.',note:'Play / Download on itch.io as ab.mu2713.',color:0xfacc15,actions:[['Play / Download on itch.io','https://abmu2713.itch.io/chessy']]},
- {key:'skills',label:'Skills',eyebrow:'07 / Skills',title:'What I work with.',tag:'Six areas cover most of my work',body:'Web Development (HTML, CSS, JavaScript, TypeScript, Astro). AI Agents and Automation (Agentic AI, Hermes, Grok, Muse AI, RPA). GoHighLevel (CRM, Pipelines, Calendars, Workflows). Game Development (interactive, web games). Next.js and React (Next.js 14, React 18). E-commerce Development (storefronts, product search). Websites first, then the systems and AI that keep them running.',note:'Click All details as text below for the full skills list.',color:0x60a5fa,actions:[]},
- {key:'experience',label:'Experience',eyebrow:'08 / Experience',title:'The work behind the skills.',tag:'HL Pro Tools, Hashturn, o1e Mortgage',body:'HL Pro Tools, Technical Expert, Nov 2025 to Nov 2026: helping people understand issues, fix workflows, and get the most from GoHighLevel. Hashturn, Senior Website Developer and RPA Automation Expert, Oct 2024 to Oct 2025: website development, RPA automation and agentic AI, GoHighLevel workflows, CRM and pipelines. o1e Mortgage, Agency Admin, Jan 2025 to Sep 2025: CRM, pipelines and sub accounts, workflows, follow ups, calendars and conversations.',note:'Certificates and Education are in All details as text: Coursera Feb 2025 certificate, IBM SkillsBuild course completions, UCP Bachelor of Computer Science 2024 to Present.',color:0x4ade80,actions:[]},
- {key:'contact',label:'Contact',eyebrow:'09 / Contact',title:'Work with me.',tag:'Multan, Pakistan, working remotely',body:'I build the site, set up the systems, and keep everything running. Based in Multan, Pakistan, working remotely. Email me at m.abubakarmughal23@gmail.com, book a 30 minute call, or find me on LinkedIn and GitHub.',note:'Book a call, he would love to hear your idea.',color:0xffd60a,actions:[['Book a call','https://calendly.com/abubakarmughal1401/30min'],['Email me','mailto:m.abubakarmughal23@gmail.com'],['LinkedIn','https://www.linkedin.com/in/muhammadabubakarmughal'],['GitHub','https://github.com/MuhmmadAbubakar']]}
+var PROJECTS=[
+ {title:"CampusVerse",tag:"Next.js 14, React Three Fiber, Three.js, Zoom Meeting SDK",body:"A virtual open-world 3D campus for students, built with Next.js 14, React Three Fiber and Three.js. It has a central lobby with a Library, Course Rooms, a Cafe Bar and a TV and Game Room. You meet Layla, the calm librarian, and Rayan, the cheerful barista, walk through doors that open as you approach, sit down, grab a coffee, play music, and join real Zoom meetings by number and passcode through the Zoom Meeting SDK.",note:"My biggest build so far, and the one I am proudest of."},
+ {title:"Hash Movies",tag:"Astro, TMDB ratings, YouTube trailers",body:"A movie site I built with Astro. Search for a film and it shows live ratings pulled directly from TMDB, with trailers through YouTube, so film nights stop being guesswork. The TMDB API key itself is never put on the site; the site only shows the results the key fetches.",note:"Now playing on the living room TV in this house."},
+ {title:"o1e Mortgage",tag:"GoHighLevel, Encompass, dashboards",body:"o1e Mortgage is a loan-provider firm where I worked as Agency Admin. I managed the GoHighLevel CRM, pipelines and sub-accounts, and built and fixed the workflows behind follow-ups, calendars and conversations. I also built an Encompass app that pulls loan data into a dashboard with user stats, so the team can see the numbers that matter at a glance.",note:"Agency Admin, January 2025 to September 2025."},
+ {title:"Hermes",tag:"Hermes Agent, Ollama, Qwen, 21 tools, 52 skills",body:"Hermes is my local AI agent, running on my own PC with Hermes Agent, Ollama and a Qwen model. It has 21 tools and 52 skills, and it replies on WhatsApp from its library, so questions get answered from what I have saved, any time of day.",note:"The house assistant, if this house had one."},
+ {title:"Daily Report Automation",tag:"Power Automate, Microsoft Teams, Microsoft Forms",body:"At Hashturn I built a Power Automate flow in Microsoft Teams. End of day reports sent through Microsoft Forms are posted automatically into the Daily Report channel, and the same system holds shifts, clock in and out, and time-off requests, so nobody has to chase paperwork at the end of the day.",note:"Built during my Hashturn role, October 2024 to October 2025."},
+ {title:"Chessy",tag:"My first game, released on itch.io",body:"Chessy is my first released game: play chess and become chessy. It is live on itch.io as a downloadable game, chess.zip at 12 MB, released under my itch.io account ab.mu2713. First of many, I hope.",note:"Play or download it on itch.io: https://abmu2713.itch.io/chessy"}
 ];
-var stopLabel=document.getElementById('stopLabel');
-var dotsWrap=document.getElementById('waypointDots'); var dots=[];
-WAYPOINTS.forEach(function(w,i){var b=document.createElement('button');b.type='button';b.textContent=String(i);b.title=w.label;b.setAttribute('aria-label','Jump to '+w.label+' on the carpet');b.addEventListener('click',function(){jumpTo(i);});dotsWrap.appendChild(b);dots.push(b);});
-var allList=document.getElementById('allDetailsList');
-if(allList){WAYPOINTS.slice(1,7).forEach(function(w){var h=document.createElement('h3');h.textContent=w.title;var p=document.createElement('p');p.textContent=w.tag+'. '+w.body+' '+w.note;allList.appendChild(h);allList.appendChild(p);});}
-var current=-1;
-function setWaypoint(i){if(i===current)return;current=i;var w=WAYPOINTS[i];if(stopLabel)stopLabel.textContent=(i===0?'Start: ':'Stop '+i+': ')+w.title;dots.forEach(function(d,j){d.classList.toggle('is-active',j===i);});}
-function jumpTo(i){var max=document.documentElement.scrollHeight-window.innerHeight;var target=i/(WAYPOINTS.length-1);window.scrollTo({top:max*target,behavior:'smooth'});autoProgress=target;}
-var showAllBtn=document.getElementById('showAll');var allDetails=document.getElementById('allDetails');
-if(showAllBtn&&allDetails){showAllBtn.addEventListener('click',function(){allDetails.hidden=!allDetails.hidden;if(!allDetails.hidden)allDetails.scrollIntoView({behavior:'smooth'});});}
-var auto=false,autoProgress=0;
-var toggle=document.getElementById('flyToggle');var speedInput=document.getElementById('flySpeed');
-function setAuto(v){auto=v;if(toggle){toggle.textContent=auto?'Pause':'Fly';toggle.setAttribute('aria-pressed',auto?'true':'false');}if(auto)autoProgress=currentProgress();}
-if(toggle)toggle.addEventListener('click',function(){setAuto(!auto);});
-var restart=document.getElementById('restartFly');if(restart)restart.addEventListener('click',function(){autoProgress=0;window.scrollTo({top:0,behavior:'smooth'});});
-function scrollProgress(){var max=document.documentElement.scrollHeight-window.innerHeight;return max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;}
-function currentProgress(){return auto?autoProgress:scrollProgress();}
-var progressBar=document.getElementById('flyProgress');
-var mouseX=0;window.addEventListener('pointermove',function(e){mouseX=(e.clientX/window.innerWidth-0.5)*2;});
-window.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='PageDown'){autoProgress=Math.min(1,currentProgress()+0.06);if(!auto)setAuto(true);}if(e.key==='ArrowUp'||e.key==='PageUp'){autoProgress=Math.max(0,currentProgress()-0.06);if(!auto)setAuto(true);}});
-var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduced&&speedInput) speedInput.value='3';
-// ---- Red carpet scene, built like the reference: a long carpet receding
-// along the Z axis on a dark ground, content laid flat ON the carpet,
-// project titles standing beside the carpet at each stop.
-var GAP=64,CARPET_W=18,camera,scene,renderer,signs=[];
-function wrapText(ctx,text,x,y,maxW,lineH,maxLines){var words=text.split(' '),line='',lines=0;for(var n=0;n<words.length;n++){var test=line?line+' '+words[n]:words[n];if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lineH;lines++;if(lines>=maxLines)return y;line=words[n];}else{line=test;}}if(line&&lines<maxLines){ctx.fillText(line,x,y);y+=lineH;}return y;}
-function panelTexture(w){
- var c=document.createElement('canvas');c.width=900;c.height=1280;var x=c.getContext('2d');
- x.fillStyle='#fff8ee';x.fillRect(0,0,900,1280);
- x.strokeStyle='#c8102e';x.lineWidth=10;x.strokeRect(18,18,864,1244);
- x.strokeStyle='#d4af37';x.lineWidth=3;x.strokeRect(38,38,824,1204);
- x.fillStyle='#c8102e';x.font='700 44px Inter, sans-serif';x.fillText(w.eyebrow.toUpperCase(),70,130);
- x.fillStyle='#141414';x.font='700 92px "Space Grotesk", Inter, sans-serif';
- var y=wrapText(x,w.title,70,250,760,100,2);
- x.fillStyle='#7a0c1e';x.font='600 40px Inter, sans-serif';y=wrapText(x,w.tag,70,y+30,760,52,3);
- x.fillStyle='#262626';x.font='400 42px Inter, sans-serif';y=wrapText(x,w.body,70,y+36,760,58,11);
- x.fillStyle='#555';x.font='italic 400 36px Inter, sans-serif';wrapText(x,w.note,70,Math.min(y+30,1130),760,50,3);
- var t=new THREE.CanvasTexture(c);return t;
+var SKILLS=[
+ ["Web Development","HTML, CSS, JavaScript, TypeScript, Astro"],
+ ["AI Agents and Automation","Agentic AI, Hermes, Grok, Muse AI, RPA"],
+ ["GoHighLevel","CRM, Pipelines, Calendars, Workflows"],
+ ["Game Development","Interactive and web games"],
+ ["Next.js and React","Next.js 14, React 18"],
+ ["E-commerce Development","Storefronts and product search"]
+];
+var ROOMS=[
+ {name:"Entrance Hall",cam:[0,4.6,13],look:[0,3.6,-10]},
+ {name:"Living Room",cam:[34,4.6,13],look:[34,3.8,-10]},
+ {name:"Kitchen of Skills",cam:[68,4.6,13],look:[68,3.8,-10]},
+ {name:"Upstairs Office",cam:[102,11.6,13],look:[102,10.4,-10]}
+];
+var roomLabel=document.getElementById('roomLabel');
+var roomNav=document.getElementById('roomNav');var navBtns=[];
+ROOMS.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.textContent=r.name;b.addEventListener('click',function(){goTo(i);});roomNav.appendChild(b);navBtns.push(b);});
+var projectList=document.getElementById('projectList');
+if(projectList){PROJECTS.forEach(function(p){var h=document.createElement('h3');h.textContent=p.title;var t=document.createElement('p');t.textContent=p.tag+'. '+p.body+' '+p.note;projectList.appendChild(h);projectList.appendChild(t);});}
+var current=0;
+function goTo(i){current=Math.max(0,Math.min(ROOMS.length-1,i));if(roomLabel)roomLabel.textContent=ROOMS[current].name;navBtns.forEach(function(b,j){b.classList.toggle('is-active',j===current);});}
+var prev=document.getElementById('prevRoom'),next=document.getElementById('nextRoom');
+if(prev)prev.addEventListener('click',function(){goTo(current-1);});
+if(next)next.addEventListener('click',function(){goTo(current+1);});
+window.addEventListener('keydown',function(e){if(e.key==='ArrowRight')goTo(current+1);if(e.key==='ArrowLeft')goTo(current-1);});
+var allDetails=document.getElementById('allDetails');
+var showAll=document.getElementById('showAll'),hideAll=document.getElementById('hideAll');
+if(showAll)showAll.addEventListener('click',function(){allDetails.hidden=false;});
+if(hideAll)hideAll.addEventListener('click',function(){allDetails.hidden=true;});
+function wrap(ctx,text,x,y,maxW,lineH,maxLines){var words=text.split(' '),line='',lines=0;for(var n=0;n<words.length;n++){var test=line?line+' '+words[n]:words[n];if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lineH;lines++;if(lines>=maxLines)return y;line=words[n];}else{line=test;}}if(line&&lines<maxLines){ctx.fillText(line,x,y);y+=lineH;}return y;}
+function makeTex(w,h,draw){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');draw(x,w,h);var t=new THREE.CanvasTexture(c);return t;}
+function posterTex(title,tag,color){return makeTex(640,800,function(x){x.fillStyle='#101418';x.fillRect(0,0,640,800);x.fillStyle=color;x.fillRect(0,0,640,210);x.fillStyle='#ffffff';x.font='700 64px "Space Grotesk", sans-serif';wrap(x,title,44,110,552,72,2);x.fillStyle='#f3e9d2';x.font='500 34px Inter, sans-serif';wrap(x,tag,44,330,552,46,8);x.fillStyle='#8a6d3f';x.fillRect(44,700,180,10);});}
+function certTex(kind,title,line1,line2,dateText){return makeTex(880,620,function(x){x.fillStyle='#fdf6e3';x.fillRect(0,0,880,620);x.strokeStyle='#b07d2b';x.lineWidth=8;x.strokeRect(20,20,840,580);x.lineWidth=2;x.strokeRect(42,42,796,536);x.fillStyle='#7a5a17';x.font='600 34px Inter, sans-serif';x.textAlign='center';x.fillText(kind.toUpperCase(),440,120);x.fillStyle='#1c130a';x.font='700 52px "Space Grotesk", sans-serif';wrap(x,title,440,205,720,60,2);x.font='400 32px Inter, sans-serif';x.fillStyle='#333';x.fillText('Awarded to Abubakar Mughal',440,330);wrap(x,line1,440,395,720,42,2);x.font='400 28px Inter, sans-serif';x.fillText(line2,440,470);x.fillText(dateText,440,520);x.fillStyle='#b07d2b';x.beginPath();x.arc(760,490,44,0,Math.PI*2);x.fill();x.fillStyle='#fdf6e3';x.font='700 30px Inter, sans-serif';x.fillText('*',760,502);x.textAlign='left';});}
+function boardTex(title,lines,bg,fg){return makeTex(900,640,function(x){x.fillStyle=bg;x.fillRect(0,0,900,640);x.fillStyle=fg;x.font='700 56px "Space Grotesk", sans-serif';wrap(x,title,50,100,800,64,2);x.font='500 36px Inter, sans-serif';var y=210;lines.forEach(function(l){y=wrap(x,l,50,y,800,50,2)+14;});});}
+var scene,camera,renderer,trophy=null,tvScreen=null,pcScreen=null,frameNo=0;
+var camPos=null,lookCur=null;
+function box(w,h,d,color,x,y,z,parent){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:color,roughness:0.9}));m.position.set(x,y,z);(parent||scene).add(m);return m;}
+function framed(tex,w,h,x,y,z,parent,ry){var g=new THREE.Group();var back=new THREE.Mesh(new THREE.BoxGeometry(w+0.35,h+0.35,0.18),new THREE.MeshStandardMaterial({color:0x6b4f2a,roughness:0.6}));g.add(back);var face=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));face.position.z=0.1;g.add(face);g.position.set(x,y,z);if(ry)g.rotation.y=ry;(parent||scene).add(g);return g;}
+function roomShell(cx,floorY,wallColor,floorColor){
+ var floor=new THREE.Mesh(new THREE.PlaneGeometry(30,22),new THREE.MeshStandardMaterial({color:floorColor,roughness:0.95}));
+ floor.rotation.x=-Math.PI/2;floor.position.set(cx,floorY,0);scene.add(floor);
+ var back=new THREE.Mesh(new THREE.PlaneGeometry(30,12),new THREE.MeshStandardMaterial({color:wallColor,roughness:1}));
+ back.position.set(cx,floorY+6,-10.5);scene.add(back);
+ var ceil=new THREE.Mesh(new THREE.PlaneGeometry(30,22),new THREE.MeshStandardMaterial({color:0x2a2016,roughness:1}));
+ ceil.rotation.x=Math.PI/2;ceil.position.set(cx,floorY+12,0);scene.add(ceil);
+ [-15.2,15.2].forEach(function(off){var side=new THREE.Mesh(new THREE.PlaneGeometry(22,12),new THREE.MeshStandardMaterial({color:wallColor,roughness:1}));side.rotation.y=off<0?Math.PI/2:-Math.PI/2;side.position.set(cx+off,floorY+6,0);scene.add(side);});
+ var lamp=new THREE.PointLight(0xffe6b8,0.85,46);lamp.position.set(cx,floorY+9,2);scene.add(lamp);
 }
-function titleTexture(text,side){
- var c=document.createElement('canvas');c.width=1400;c.height=300;var x=c.getContext('2d');
- x.clearRect(0,0,1400,300);
- x.fillStyle='#d4af37';x.fillRect(side<0?0:1150,238,250,10);
- x.fillStyle='#ffffff';x.font='700 118px "Space Grotesk", Inter, sans-serif';x.textAlign=side<0?'left':'right';
- x.fillText(text,side<0?0:1400,170);
- var t=new THREE.CanvasTexture(c);return t;
+function buildEntrance(){
+ roomShell(0,0,0xE8DCC4,0x8a6844);
+ framed(boardTex("Abubakar Mughal",["Web Developer and Automation Expert","GoHighLevel, RPA and AI agents","Multan, Pakistan, working remotely","Welcome in. The tour starts here."],'#1c130a','#f3e9d2'),9,6.4,-4.5,4.6,-10.3);
+ box(3.4,7.6,0.4,0x5a4020,-11.5,3.8,-10.2);
+ framed(boardTex("Contact",["Email: m.abubakarmughal23@gmail.com","Book a call: Calendly, 30 min","LinkedIn and GitHub: see the text view","Main portfolio: abubakar-mughal.netlify.app"],'#fdf6e3','#1c130a'),5.6,4,-11.5,4.4,-10.25);
+ var roles=[["HL Pro Tools","Technical Expert, Nov 2025 to Nov 2026"],["Hashturn","Senior Website Developer and RPA Automation Expert, Oct 2024 to Oct 2025"],["o1e Mortgage","Agency Admin, Jan 2025 to Sep 2025"]];
+ roles.forEach(function(r,i){framed(boardTex(r[0],[r[1],'Experience, hung in the hall'],'#101418','#ffffff'),6.4,3.1,4.6,7.6-i*3.3,-10.3);});
+ box(10,0.5,4,0x7a1f1f,0,0.26,4);
+}
+function buildLiving(){
+ roomShell(34,0,0xD9C7A7,0x6e4f30);
+ box(13,7.6,0.5,0x0a0a0a,34,4.6,-10.1);
+ var tvCanvas=document.createElement('canvas');tvCanvas.width=1024;tvCanvas.height=540;tvScreen={c:tvCanvas,x:tvCanvas.getContext('2d'),tex:new THREE.CanvasTexture(tvCanvas)};
+ var tv=new THREE.Mesh(new THREE.PlaneGeometry(12.2,6.9),new THREE.MeshBasicMaterial({map:tvScreen.tex}));tv.position.set(34,4.6,-9.8);scene.add(tv);
+ box(16,0.7,0.7,0x3a2a16,34,0.6,-9.6);
+ box(11,1.6,3.4,0x44586e,34,0.8,-1.5);box(11,3,1,0x44586e,34,2.4,-3.1);box(1,2.2,3.4,0x3a4c60,28.8,1.6,-1.5);box(1,2.2,3.4,0x3a4c60,39.2,1.6,-1.5);
+ box(5,0.35,2.4,0x8a6844,34,0.75,2.6);
+ framed(posterTex("o1e Mortgage","GoHighLevel and the Encompass dashboard",'#20503a'),3.6,4.5,22.6,4.8,-10.3);
+ framed(posterTex("Hermes","My local AI agent, 21 tools, 52 skills",'#5a2a6e'),3.6,4.5,26.6,4.8,-10.3);
+ framed(posterTex("Daily Report Automation","Power Automate in Microsoft Teams",'#7a4a12'),3.6,4.5,41.4,4.8,-10.3);
+ framed(posterTex("Chessy","My first game, on itch.io. Play chess and become chessy.",'#7a1f1f'),3.6,4.5,45.4,4.8,-10.3);
+ for(var s=0;s<9;s++){box(4.6,0.55,2.1,0x8a6844,46.8,0.3+s*0.82,6.5-s*1.9);}
+ box(0.25,7.5,0.25,0x6b4f2a,44.6,3.7,-1.5);
+ framed(boardTex("Upstairs",["The office is up the stairs:","my computer, the library,","certificates and the GitHub trophy."],'#1c130a','#f3e9d2'),4.6,3.2,47.5,5.4,-6);
+}
+function buildKitchen(){
+ roomShell(68,0,0xCBD8C2,0x7a7a72);
+ box(26,1.1,3.2,0x9aa48f,68,1.05,-8.6);box(26,0.25,3.4,0xd8d2c4,68,1.7,-8.6);
+ for(var cix=0;cix<6;cix++){box(3.6,2.6,1.1,0x7d8b74,57.5+cix*4.2,9.6,-9.9);}
+ box(1.6,2.2,1.6,0x3c3f45,63,2.8,-8.4);box(0.9,0.5,0.9,0x22242a,63,4.15,-8.4);
+ box(4.6,8.6,2.6,0xb9c0c7,56.5,4.3,-8.2);
+ framed(boardTex("On the fridge",["Web Dev, GoHighLevel, AI Agents,","Next.js and React, Games, E-commerce","(held on by magnets, like all good plans)"],'#eef1f4','#1c130a'),4.2,3,56.5,5.2,-6.85);
+ framed(boardTex("Today's Menu: Skills",SKILLS.map(function(s){return s[0]+": "+s[1];}),'#20301e','#f3e9d2'),11,7.8,70,5,-10.3);
+ framed(boardTex("Recipe: Hermes",["Take one local AI agent, add 21 tools","and 52 skills, let it answer on WhatsApp."],'#fdf6e3','#1c130a'),4.6,3.2,79.5,4.6,-10.3);
+ framed(boardTex("Recipe: Daily Reports",["Forms in, Power Automate stirs,","Teams gets served. No chasing."],'#fdf6e3','#1c130a'),4.6,3.2,79.5,8.2,-10.3);
+ box(3,2.2,0.3,0xd8d2c4,63,3.9,-6.9);
+}
+function buildOffice(){
+ roomShell(102,7,0xD8CDB2,0x74552f);
+ box(10,0.4,3.6,0x5a4020,97,9.05,-6.5);box(0.5,2,3.4,0x4a3418,92.4,8,-6.5);box(0.5,2,3.4,0x4a3418,101.6,8,-6.5);
+ box(4.6,0.25,1.6,0x22242a,97,9.4,-5.4);
+ var pcCanvas=document.createElement('canvas');pcCanvas.width=1024;pcCanvas.height=600;pcScreen={c:pcCanvas,x:pcCanvas.getContext('2d'),tex:new THREE.CanvasTexture(pcCanvas)};
+ box(8.6,5.4,0.35,0x0a0a0a,97,12,-8.2);
+ var pc=new THREE.Mesh(new THREE.PlaneGeometry(8,4.8),new THREE.MeshBasicMaterial({map:pcScreen.tex}));pc.position.set(97,12,-8);scene.add(pc);
+ box(1,1.6,0.35,0x0a0a0a,97,9.9,-8.2);
+ framed(boardTex("On my computer",["CampusVerse is open and running:","the virtual campus, with Layla in the","Library and Rayan in the Cafe Bar."],'#101418','#ffffff'),5.4,3.4,90.5,12.6,-10.3);
+ var shelf=new THREE.Group();shelf.position.set(108.5,7,-9.2);scene.add(shelf);
+ box(9,9.6,1.2,0x5a4020,0,4.8,0,shelf);
+ var bookColors=[0xa33b3b,0x3b6ea3,0x3ba35a,0xc7a23a,0x7a4a9e,0x3aa3a0,0xc76a3a,0x888888];
+ for(var sh=0;sh<4;sh++){box(8.4,0.3,1,0x6e5230,0,1.4+sh*2.2,0.15,shelf);for(var bk=0;bk<9;bk++){var bh=1.3+((bk*37+sh*11)%5)*0.16;box(0.72,bh,0.8,bookColors[(bk+sh*3)%bookColors.length],-3.6+bk*0.9,1.55+sh*2.2+bh/2,0.15,shelf);}}
+ framed(boardTex("The Library",["Books, notes and everything","Hermes has saved for me."],'#1c130a','#f3e9d2'),5.6,2.2,108.5,17.6,-10.3);
+ framed(certTex("Certificate","Build a Website using an API with HTML, JavaScript, and JSON","Coursera course certificate","", "February 2025"),6.8,4.8,115.5,13.4,-10.3);
+ framed(certTex("Course Completion","Introduction to Artificial Intelligence","IBM SkillsBuild, 1 hour","Course completion, not a certificate","20 November 2026"),5.4,3.8,115.5,9.3,-10.3);
+ framed(boardTex("Education",["University of Central Punjab, BS Computer Science, 2024 to Present. Vice President, IT Society.","Government Science College, ICS, 2022 to 2024. Soccer team captain.","Government Millat High School, 2020 to 2022."],'#fdf6e3','#1c130a'),7.6,4.6,90,15.2,-10.3);
+ box(2.2,2.6,2.2,0x3a2a16,94,8.3,-1);
+ trophy=new THREE.Group();trophy.position.set(94,9.6,-1);scene.add(trophy);
+ var gold=new THREE.MeshStandardMaterial({color:0xd4af37,metalness:0.85,roughness:0.25,emissive:0x4a3805});
+ var cup=new THREE.Mesh(new THREE.CylinderGeometry(1.05,0.62,1.7,20),gold);cup.position.y=1.7;trophy.add(cup);
+ var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.8,12),gold);stem.position.y=0.55;trophy.add(stem);
+ var base=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.95,0.35,16),gold);base.position.y=0.18;trophy.add(base);
+ [-1,1].forEach(function(s){var handle=new THREE.Mesh(new THREE.TorusGeometry(0.62,0.13,10,20,Math.PI),gold);handle.position.set(s*1.05,1.85,0);handle.rotation.z=s>0?-Math.PI/2:Math.PI/2;trophy.add(handle);});
+ framed(boardTex("GitHub Trophy",["For the green squares.","Click the trophy, it opens my GitHub."],'#1c130a','#ffd98a'),4.8,2.6,94,14.6,-4.5);
+ var glow=new THREE.PointLight(0xffd98a,0.7,16);glow.position.set(94,12,-1);scene.add(glow);
+}
+function drawTV(f){
+ var x=tvScreen.x;x.fillStyle='#0b0e14';x.fillRect(0,0,1024,540);
+ x.fillStyle='#e8b13a';x.font='700 64px "Space Grotesk", sans-serif';x.fillText('HASH MOVIES',46,92);
+ x.fillStyle='#9fb4c8';x.font='500 30px Inter, sans-serif';x.fillText('Now playing: ratings live from TMDB, trailers on YouTube',46,140);
+ var cols=['#a33b3b','#3b6ea3','#3ba35a','#c7a23a','#7a4a9e','#3aa3a0'];
+ for(var i=0;i<4;i++){var px=46+i*240,shade=cols[(i+f)%cols.length];x.fillStyle=shade;x.fillRect(px,190,210,290);x.fillStyle='rgba(255,255,255,0.85)';x.font='700 30px Inter, sans-serif';x.fillText('* '+(8.1+((i+f)%9)*0.2).toFixed(1),px+16,452);}
+ x.fillStyle='#e8b13a';x.fillRect(46,505,(f%10)/10*930,8);
+ tvScreen.tex.needsUpdate=true;
+}
+function drawPC(f){
+ var x=pcScreen.x;x.fillStyle='#0d1b2e';x.fillRect(0,0,1024,600);
+ x.fillStyle='#7fd4ff';x.font='700 56px "Space Grotesk", sans-serif';x.fillText('CampusVerse',40,84);
+ x.fillStyle='#cfe8ff';x.font='500 28px Inter, sans-serif';x.fillText('Virtual campus: Lobby, Library, Course Rooms, Cafe Bar, TV and Game Room',40,128);
+ var rooms=[['Lobby',60,190],['Library',300,190],['Course Rooms',540,190],['Cafe Bar',780,190],['TV / Game Room',300,380],['Zoom Room',540,380]];
+ rooms.forEach(function(r,i){x.fillStyle=i===(f%rooms.length)?'#ffd98a':'#274b73';x.fillRect(r[1],r[2],210,130);x.fillStyle='#ffffff';x.font='600 26px Inter, sans-serif';x.fillText(r[0],r[1]+16,r[2]+52);x.font='400 22px Inter, sans-serif';x.fillText(i===1?'Layla is here':(i===3?'Rayan is here':'Open'),r[1]+16,r[2]+88);});
+ x.fillStyle='#ffd98a';x.beginPath();x.arc(120+(f%8)*100,540,14,0,Math.PI*2);x.fill();
+ pcScreen.tex.needsUpdate=true;
 }
 function initThree(){
- if(!window.THREE) return false;
- var canvas=document.getElementById('flyCanvas');
+ if(!window.THREE)return false;
+ var canvas=document.getElementById('houseCanvas');
  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});}catch(e){return false;}
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(window.innerWidth,window.innerHeight);
- scene=new THREE.Scene();scene.background=new THREE.Color(0x060606);scene.fog=new THREE.Fog(0x060606,60,240);
- camera=new THREE.PerspectiveCamera(68,window.innerWidth/window.innerHeight,0.1,800);
- scene.add(new THREE.AmbientLight(0xffffff,0.75));
- var sun=new THREE.DirectionalLight(0xfff2d9,0.9);sun.position.set(6,30,10);scene.add(sun);
- var total=(WAYPOINTS.length-1)*GAP;
- // dark ground either side of the carpet
- var ground=new THREE.Mesh(new THREE.PlaneGeometry(300,total+220),new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:1}));
- ground.rotation.x=-Math.PI/2;ground.position.set(0,-0.08,-total/2+10);scene.add(ground);
- // the carpet itself, unrolled along -Z, with gold edges
- var carpet=new THREE.Mesh(new THREE.PlaneGeometry(CARPET_W,total+120),new THREE.MeshStandardMaterial({color:0xa50024,roughness:0.92}));
- carpet.rotation.x=-Math.PI/2;carpet.position.set(0,0,-total/2+16);scene.add(carpet);
- [-1,1].forEach(function(s){var trim=new THREE.Mesh(new THREE.PlaneGeometry(0.7,total+120),new THREE.MeshStandardMaterial({color:0xd4af37,emissive:0x6b5310,roughness:0.5}));trim.rotation.x=-Math.PI/2;trim.position.set(s*(CARPET_W/2-0.6),0.02,-total/2+16);scene.add(trim);});
- // the roll the carpet came off, at the start
- var roll=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,CARPET_W,28),new THREE.MeshStandardMaterial({color:0x7e001a,roughness:0.85}));
- roll.rotation.z=Math.PI/2;roll.position.set(0,2.4,15);scene.add(roll);
- // faint white line-drawn blocks either side, like sketches in the dark
- for(var gz=20;gz>-total-40;gz-=16){[-1,1].forEach(function(s){var h=5+((gz*7*s)%9+9)%9;var box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(7,h,7)),new THREE.LineBasicMaterial({color:0x8a8a8a,transparent:true,opacity:0.4}));box.position.set(s*(17+((gz*3)%5+5)%5),h/2,gz);scene.add(box);});}
- WAYPOINTS.forEach(function(w,i){
-   var z=-i*GAP;
-   // gold line across the carpet marking the stop
-   var line=new THREE.Mesh(new THREE.PlaneGeometry(CARPET_W,0.55),new THREE.MeshBasicMaterial({color:0xd4af37}));
-   line.rotation.x=-Math.PI/2;line.position.set(0,0.03,z+9);scene.add(line);
-   // the project's full details, laid flat ON the carpet
-   var panel=new THREE.Mesh(new THREE.PlaneGeometry(13.5,19.5),new THREE.MeshBasicMaterial({map:panelTexture(w)}));
-   panel.rotation.x=-Math.PI/2;panel.position.set(0,0.06,z-3);scene.add(panel);
-   // its title, standing beside the carpet, alternating sides along Z
-   var side=i%2===0?-1:1;
-   var sign=new THREE.Mesh(new THREE.PlaneGeometry(15,3.2),new THREE.MeshBasicMaterial({map:titleTexture(w.title,side),transparent:true,side:THREE.DoubleSide}));
-   sign.position.set(side*(CARPET_W/2+7.6),3.4,z+7);scene.add(sign);signs.push(sign);
-   var post=new THREE.Mesh(new THREE.BoxGeometry(0.28,3.4,0.28),new THREE.MeshStandardMaterial({color:0xd4af37}));
-   post.position.set(side*(CARPET_W/2+1.2),1.7,z+7);scene.add(post);
-   var light=new THREE.PointLight(0xffd98a,0.55,42);light.position.set(0,7,z);scene.add(light);
- });
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x17110c);scene.fog=new THREE.Fog(0x17110c,55,190);
+ camera=new THREE.PerspectiveCamera(66,window.innerWidth/window.innerHeight,0.1,600);
+ scene.add(new THREE.AmbientLight(0xfff4e0,0.55));
+ buildEntrance();buildLiving();buildKitchen();buildOffice();
+ drawTV(0);drawPC(0);
+ camPos=new THREE.Vector3(ROOMS[0].cam[0],ROOMS[0].cam[1],ROOMS[0].cam[2]);
+ lookCur=new THREE.Vector3(ROOMS[0].look[0],ROOMS[0].look[1],ROOMS[0].look[2]);
  window.addEventListener('resize',function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+ var ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+ function pick(e){mouse.x=(e.clientX/window.innerWidth)*2-1;mouse.y=-(e.clientY/window.innerHeight)*2+1;ray.setFromCamera(mouse,camera);var hits=ray.intersectObject(trophy,true);return hits.length>0;}
+ canvas.addEventListener('pointermove',function(e){canvas.style.cursor=pick(e)?'pointer':'default';});
+ canvas.addEventListener('click',function(e){if(pick(e)){window.open('https://github.com/MuhmmadAbubakar','_blank');}});
  return true;
 }
-var has3D=initThree(); var smooth=0;
+var has3D=initThree();
+if(!has3D&&allDetails){allDetails.hidden=false;}
+goTo(0);
+var lastTv=0,lastPc=0;
 function frame(){
  requestAnimationFrame(frame);
- if(auto){autoProgress=Math.min(1,autoProgress+(parseFloat(speedInput.value)/1000)/60*3.2); if(autoProgress>=1)setAuto(false);}
- var p=currentProgress(); smooth+=(p-smooth)*0.06;
- var idx=Math.round(smooth*(WAYPOINTS.length-1)); setWaypoint(Math.max(0,Math.min(WAYPOINTS.length-1,idx)));
- if(progressBar)progressBar.style.width=(smooth*100).toFixed(1)+'%';
- if(has3D&&renderer&&scene&&camera){
-   var total=(WAYPOINTS.length-1)*GAP;
-   camera.position.set(mouseX*2.4,8.6,13-smooth*(total+13));
-   camera.lookAt(mouseX*4,1.2,camera.position.z-26);
+ frameNo++;
+ if(has3D){
+   if(frameNo-lastTv>45){drawTV(Math.floor(frameNo/45));lastTv=frameNo;}
+   if(frameNo-lastPc>70){drawPC(Math.floor(frameNo/70));lastPc=frameNo;}
+   var r=ROOMS[current];
+   camPos.x+=(r.cam[0]-camPos.x)*0.045;camPos.y+=(r.cam[1]-camPos.y)*0.045;camPos.z+=(r.cam[2]-camPos.z)*0.045;
+   lookCur.x+=(r.look[0]-lookCur.x)*0.045;lookCur.y+=(r.look[1]-lookCur.y)*0.045;lookCur.z+=(r.look[2]-lookCur.z)*0.045;
+   camera.position.copy(camPos);camera.lookAt(lookCur);
+   if(trophy){trophy.rotation.y+=0.01;}
    renderer.render(scene,camera);
  }
 }
-setWaypoint(0); frame();
+frame();
 })();

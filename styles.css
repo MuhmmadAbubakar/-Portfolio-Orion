@@ -1,27 +1,19 @@
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:#060606;color:#fff;overflow-x:hidden}
+html,body{height:100%;overflow:hidden;scrollbar-width:none}
+body::-webkit-scrollbar{display:none}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#17110c;color:#fff}
 a{color:#ffd98a}
-#flyCanvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
-.fallback-bg{position:fixed;inset:0;z-index:-1;background:#060606}
-.hud{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;gap:14px;padding:14px 20px;background:#0a0a0a;border-color:#2a2a2a}
-.hud-top{top:0;justify-content:space-between;border-bottom:1px solid #2a2a2a}
-.hud-bottom{bottom:0;flex-wrap:wrap;border-top:1px solid #2a2a2a}
-.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;color:#fff;text-decoration:none;font-size:20px}
-.hud-title{color:#d8b25c;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-.stop-label{font-family:"Space Grotesk",sans-serif;font-size:16px;color:#fff;min-width:180px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #555;background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;cursor:pointer;text-decoration:none;min-height:44px}
-.btn-accent{background:#c8102e;border-color:#c8102e;color:#fff}
-.btn-small{padding:8px 14px;min-height:40px}
-.start-hint{position:fixed;z-index:4;left:50%;bottom:86px;transform:translateX(-50%);width:min(620px,calc(100vw - 32px));text-align:center;color:#f3e9d2;font-size:14px;line-height:1.5;text-shadow:0 2px 12px #000;margin:0}
-.dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:10px}
-.dots button{width:44px;height:44px;border-radius:50%;border:1px solid #666;background:#0a0a0a;color:#fff;cursor:pointer;font-weight:700}
-.dots button.is-active{background:#c8102e;color:#fff;border-color:#ffd98a}
-.speed{display:flex;align-items:center;gap:8px;color:#eee}
-.progress{flex:1;min-width:120px;height:8px;background:#222;border-radius:99px;overflow:hidden}
-.progress span{display:block;height:100%;width:0;background:#c8102e}
-.scroll-space{height:900vh}
-.all-details{position:relative;z-index:6;background:#0a0a0a;color:#f5f5f5;padding:28px 20px 90px;max-width:900px;margin:0 auto;line-height:1.65}
-.site-footer{position:relative;z-index:6;background:#000;color:#bbb;padding:18px 20px 90px;text-align:center}
-@media (max-width:640px){.hud-title{display:none}.stop-label{min-width:0;width:100%}.dots{right:8px}.dots button{width:40px;height:40px}.start-hint{bottom:150px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#houseCanvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.fallback-bg{position:fixed;inset:0;z-index:-1;background:#17110c}
+.hud{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#120d08}
+.hud-bottom{bottom:0;flex-wrap:wrap;border-top:2px solid #6b4f2a}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #8a6d3f;background:#241a10;color:#fff;padding:9px 15px;border-radius:10px;font-weight:600;cursor:pointer;text-decoration:none;min-height:42px}
+.btn-accent{background:#b07d2b;border-color:#b07d2b;color:#fff}
+.room-label{font-family:"Space Grotesk",sans-serif;font-size:17px;min-width:140px;text-align:center}
+.room-nav{display:flex;gap:8px;flex-wrap:wrap}
+.room-nav button{border:1px solid #8a6d3f;background:#1c130a;color:#f3e9d2;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600;min-height:40px}
+.room-nav button.is-active{background:#b07d2b;color:#fff;border-color:#ffd98a}
+.room-hint{position:fixed;z-index:4;left:50%;bottom:120px;transform:translateX(-50%);width:min(660px,calc(100vw - 32px));text-align:center;color:#fff;font-size:14px;line-height:1.5;text-shadow:0 2px 12px #000;margin:0}
+.all-details{position:fixed;inset:0;z-index:6;background:#17110c;color:#f5efe4;padding:24px 20px;overflow-y:auto;line-height:1.65}
+.all-details .close-details{position:sticky;top:0;float:right}
+@media (max-width:640px){.room-label{min-width:0;width:100%;order:-1}.room-hint{bottom:180px}}

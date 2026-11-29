@@ -1,32 +1,21 @@
-# Portfolio — Red Carpet Fly-Through
+# Portfolio — The Portfolio House
 
-A 3D fly-through portfolio for Abubakar Mughal, Web Developer and Automation Expert, built like the reference Abubakar sent on 2026-11-29: a long carpet receding in perspective on a dark ground, everything laid out on the carpet, titles standing beside the carpet along the path.
+A portfolio built as a 3D house for Abubakar Mughal, Web Developer and Automation Expert. This version replaces the red carpet version, following the full house idea Abubakar described on 2026-11-29.
 
-This version replaces the space tunnel version. There is no centre glass panel, no starfield, no gates.
+## The house
 
-## How it works
+No page header, no page scrollbar, no side dots. The house is one full screen; you walk room to room with the bottom bar buttons or the arrow keys, and the camera glides between rooms.
 
-- A fixed Three.js canvas fills the screen. A deep red carpet with gold edges unrolls along the Z axis from a carpet roll at the start, on near-black ground with faint white line-drawn blocks either side, like sketches in the dark.
-- Scroll to travel down the carpet, or press **Fly** for auto travel, with a speed slider, Pause, and Restart. The mouse steers slightly, arrow keys nudge the travel.
-- At each stop there is a gold line across the carpet, the project's full details laid flat ON the carpet as a printed sheet you fly over, and the project title standing on a sign beside the carpet, alternating left and right along the Z axis, as in the reference.
-- The bottom bar is solid, not glass: it shows the current stop name and the controls. **All details as text** opens every detail in plain text, which is also the fallback if WebGL is unavailable.
+1. **Entrance Hall** — name plaque, the front door with a contact plaque, a red rug, and the three experience roles framed on the wall (HL Pro Tools, Hashturn, o1e Mortgage).
+2. **Living Room** — a big TV on the wall **playing Hash Movies** (the screen animates: poster colours cycle, ratings change, a play bar runs), a sofa and coffee table, framed posters for o1e Mortgage, Hermes, Daily Report Automation and Chessy, and a **staircase going up** on the right.
+3. **Kitchen of Skills** — the skills, served as food: a big menu board listing all six skills, a fridge with the skills held on by magnets, recipe cards for Hermes and the Daily Report Automation, counters, cabinets, a stove and a pot.
+4. **Upstairs Office** — a desk with a **computer showing CampusVerse open and running** (the campus map animates, rooms light up as the player moves), a **library bookshelf** full of books, and beside it the **certificates and education hanging on the wall**: the Coursera certificate as a framed certificate, the IBM SkillsBuild Introduction to AI course completion (labelled a completion, not a certificate), and an education frame for UCP, Government Science College and Government Millat High School. On a pedestal stands a **gold GitHub trophy**: it slowly turns, the cursor changes over it, and **clicking it opens https://github.com/MuhmmadAbubakar**.
 
-## Stops on the carpet, in order
-
-1. Start — Abubakar Mughal intro
-2. CampusVerse — Next.js 14, React Three Fiber, Three.js, Zoom Meeting SDK; Library, Course Rooms, Cafe Bar, TV and Game Room; Layla and Rayan
-3. Hash Movies — Astro, ratings directly from TMDB, trailers through YouTube, API key never on the site
-4. o1e Mortgage — GoHighLevel CRM, pipelines and sub accounts, Encompass app pulling loan data to a dashboard with user stats
-5. Hermes — local AI agent, Hermes Agent, Ollama, Qwen, 21 tools, 52 skills, replies on WhatsApp
-6. Daily Report Automation — Power Automate in Microsoft Teams at Hashturn, EOD forms posted to the Daily Report channel, shifts and time off in the same system
-7. Chessy — first released game, Play chess and become Chessy, on itch.io: https://abmu2713.itch.io/chessy
-8. Skills — Web Development, AI Agents and Automation, GoHighLevel, Game Development, Next.js and React, E-commerce Development
-9. Experience — HL Pro Tools, Hashturn, o1e Mortgage, plus certificates and education in the text view
-10. Contact — Multan, Pakistan, Calendly, email, LinkedIn, GitHub
+**All details as text** in the bottom bar opens every project, skill, role, certificate and education detail in plain text, which is also the fallback if WebGL is unavailable.
 
 ## Files
 
-- `index.html`, `styles.css`, `script.js` (Three.js r128 from cdnjs, panel and title textures drawn in code on canvas, no build step, no Canva)
+- `index.html`, `styles.css`, `script.js` (Three.js r128 from cdnjs; every screen, poster, certificate and board is a canvas texture drawn in code; no build step)
 
 ## Run it locally
 
@@ -34,8 +23,8 @@ This version replaces the space tunnel version. There is no centre glass panel, 
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000 — scroll, or press Fly.
+Then visit http://localhost:8000 and use Next room or the arrow keys.
 
 ## Live
 
-Repo: MuhmmadAbubakar/-Portfolio-Orion (note the leading hyphen in the repo name). Netlify: https://portfolio-orion.netlify.app/ — this red carpet version is built locally first and pushed only on Abubakar's go-ahead.
+Repo: MuhmmadAbubakar/-Portfolio-Orion (note the leading hyphen in the repo name). Netlify: https://portfolio-orion.netlify.app/ — this house version is built locally first and pushed only on Abubakar's go-ahead.
