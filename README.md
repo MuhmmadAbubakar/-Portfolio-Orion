@@ -1,44 +1,42 @@
-# Portfolio, Orion inspired layout
+# Portfolio — 3D Fly-Through
 
-An original static portfolio site for Abubakar Mughal, Web Developer and Automation Expert.
+A 3D fly-through portfolio site for Abubakar Mughal, Web Developer and Automation Expert.
 
-Interactive layout ideas were used as inspiration only. All copy, project names, branding and visuals on this site are Abubakar's own portfolio content or stock photos from Unsplash. No text, images, pricing or assets were copied from any other site.
+This version replaces the previous Orion-style layout completely: no demo timeline, no agents, no mascot, no sliders or cards. The whole page is one 3D flight.
+
+## How it works
+
+- A fixed Three.js canvas fills the screen: a starfield tunnel with a glowing ring gate and floating panels for each waypoint, each in its own colour.
+- Scroll to fly forward (the page is tall on purpose), or press **Fly** for auto flight, with a speed slider, Pause, and Restart.
+- Moving the mouse steers the camera. Arrow keys / Page Up / Page Down nudge the flight when auto fly is on.
+- The centre panel shows the full details of the waypoint you are passing, and the dots on the right jump straight to a waypoint.
+- **All details as text** opens a plain text version with every project, skill, experience, certificate and education detail, which is also the fallback if WebGL is unavailable.
+
+## Waypoints, in order
+
+1. Start — Abubakar Mughal intro
+2. CampusVerse — Next.js 14, React Three Fiber, Three.js, Zoom Meeting SDK; Library, Course Rooms, Cafe Bar, TV and Game Room; Layla and Rayan
+3. Hash Movies — Astro, ratings directly from TMDB, trailers through YouTube, API key never on the site
+4. o1e Mortgage — GoHighLevel CRM, pipelines and sub accounts, Encompass app pulling loan data to a dashboard with user stats
+5. Hermes — local AI agent, Hermes Agent, Ollama, Qwen, 21 tools, 52 skills, replies on WhatsApp
+6. Daily Report Automation — Power Automate in Microsoft Teams at Hashturn, EOD forms posted to the Daily Report channel, shifts and time off in the same system
+7. Chessy — first released game, Play chess and become Chessy, on itch.io: https://abmu2713.itch.io/chessy
+8. Skills — Web Development, AI Agents and Automation, GoHighLevel, Game Development, Next.js and React, E-commerce Development
+9. Experience — HL Pro Tools, Hashturn, o1e Mortgage (full details in the text view, plus certificates and education)
+10. Contact — Multan, Pakistan, Calendly, email, LinkedIn, GitHub
 
 ## Files
 
-- `index.html`, the page
-- `styles.css`, the styling, responsive for phone and desktop
-- `script.js`, all of the interactivity, no libraries needed
-
-## What is interactive
-
-1. **Demo timeline.** Pick a brief chip or type your own brief, then press Play or Build the plan. A mock 30 second timeline plays in about 9 seconds: the playhead moves across Scenes, Captions and Polish tracks, captions appear in the preview stage in time with the playhead, the current clips highlight, and the five plan steps fill in. Play and Pause, Restart, the scrub slider, and clicking on the timeline to move the playhead all work.
-   The opening brief is CampusVerse, matching the portfolio order.
-2. **Meet the team, and chat with them.** Five human interactive agents with Unsplash portrait photos: Layla (CampusVerse Library), Rayan (CampusVerse Cafe), Maya (Hash Movies), Omar (o1e Mortgage) and Sana (Hermes and AI automation). The active agent moves to the front and centre while the others step back, hover makes one wave, clicking makes one jump, and a speech bubble appears above the active person. Under the bubble is a real chat box: type a question (or tap one of the 3 to 4 quick questions, which change per person) and the agent types, then answers in character about CampusVerse, Hash Movies, o1e Mortgage, Hermes, the daily report automation, skills, and booking a call. Project and skill cards pop the related agent with a project-specific line. Rotation pauses while you chat or hover and resumes after about 10 seconds idle. The chat runs entirely on the page, nothing is sent to a server.
-3. **Remi, the 3D mascot.** An original mascot inspired by Abubakar's favourite maid-style anime look, inspired only and not a copy of any existing character. She is a detailed chibi figure built in code from shaped Three.js geometry (no model file), shown full-body in a tall portrait canvas (180 by 300) docked at the left side: big head with light sky-blue bob hair, straight bangs, longer side strands and a small black X hair clip; gently closed curved eyes, a tiny mouth and pink blush; a white frilled maid headdress with a small black centre ribbon; and a black maid dress with puff sleeves, white frill cuffs and collar, a black neck bow, a corset waist with white lacing, a lathe-turned flared skirt with a white frilled hem, and a long white apron down the front, with dark stockings and black shoes stepping below the skirt. She walks left and right and turns at the ends, and performs on her own: head tilts, swaying, bowing, spinning, jumping and waving. Clicking her makes her wave, spin, jump or bow, reverses her walk and rotates her speech lines. She points out new sections as you scroll, her head follows your mouse a little, and after about 20 seconds idle she dozes off with a small Z bubble until you interact again. If Three.js or WebGL is unavailable she falls back to a simple labelled placeholder and the rest of the site works as normal.
-4. **Clickable cards.** Clicking a project card or a skill card pops up the related agent and updates the speech bubble. Skill cards also work with Enter and Space on a keyboard. There is no before-and-after slider and there are no project or skill detail panels.
-
-## Project order
-
-The order matches the main portfolio, most recent first:
-
-1. CampusVerse, shown first and open by default in the interactive preview
-2. Hash Movies
-3. o1e Mortgage
-4. Hermes
-5. Daily Report Automation
-6. Chessy, his first released game, on itch.io: https://abmu2713.itch.io/chessy — Play chess and become Chessy (Game Development, Chess). Clicking its card pops up Rayan with a Chessy line, and the agents can answer questions about it in chat.
+- `index.html`, `styles.css`, `script.js` (Three.js r128 from cdnjs, no build step)
 
 ## Run it locally
-
-Open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000
+Then visit http://localhost:8000 — scroll, or press Fly.
 
 ## Live
 
-Pushed to GitHub at MuhmmadAbubakar/-Portfolio-Orion (note the leading hyphen in the repo name) and live on Netlify as portfolio-orion: https://portfolio-orion.netlify.app/
+Repo: MuhmmadAbubakar/-Portfolio-Orion (note the leading hyphen in the repo name). Netlify: https://portfolio-orion.netlify.app/ — this 3D version is built locally first and pushed only on Abubakar's go-ahead.
