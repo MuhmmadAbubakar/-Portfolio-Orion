@@ -365,7 +365,7 @@
   });
   selectAgent('layla');
 
-  // 3) Remi: original Rem-inspired 3D mascot (blue bob, maid-style blue and white dress).
+  // 3) Remi: original, inspired 3D chibi mascot (light blue bob, black and white maid dress).
   // Inspired only, not a copy of any existing character. Built from Three.js primitives.
   var mascotBtn = document.getElementById('mascot');
   var mascotBubble = document.getElementById('mascotBubble');
@@ -426,58 +426,136 @@
     }, {threshold: 0.35});
     Object.keys(sectionNames).forEach(function(id){ var s=document.getElementById(id); if (s) secObs.observe(s); });
   }
-  // 3D rig, guarded so the page never breaks if Three.js or WebGL is unavailable
+  // 3D rig, guarded so the page never breaks if Three.js or WebGL is unavailable.
+  // Remi v2: a detailed chibi figure (big head, small body), built from shaped
+  // Three.js geometry: lathe-turned flared skirt, extruded apron, frilled
+  // headdress and hem, puff sleeves, closed curved eyes, X hair clip.
   try {
     var canvas = document.getElementById('mascotCanvas');
     if (window.THREE && canvas) {
       var renderer = new THREE.WebGLRenderer({canvas: canvas, alpha: true, antialias: true});
-      renderer.setSize(180, 200); renderer.setPixelRatio(1);
+      renderer.setSize(180, 300); renderer.setPixelRatio(1);
       var scene = new THREE.Scene();
-      var camera = new THREE.PerspectiveCamera(38, 180/200, 0.1, 100); camera.position.set(0, 1.5, 6.2); camera.lookAt(0, 1.3, 0);
-      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-      var key = new THREE.DirectionalLight(0xffffff, 0.7); key.position.set(2,4,4); scene.add(key);
+      var camera = new THREE.PerspectiveCamera(35, 180/300, 0.1, 100); camera.position.set(0, 1.78, 8.4); camera.lookAt(0, 1.68, 0);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+      var key = new THREE.DirectionalLight(0xffffff, 0.65); key.position.set(2,4,5); scene.add(key);
+      var fill = new THREE.DirectionalLight(0xcfe6ff, 0.3); fill.position.set(-3,1,3); scene.add(fill);
       function mat(c){ return new THREE.MeshToonMaterial({color: c}); }
-      var skin = mat(0xffe0bd), hairM = mat(0x57a8e8), hairD = mat(0x3b82c4), dressM = mat(0x2b4c9b), whiteM = mat(0xffffff), darkM = mat(0x17202b), accentM = mat(0xe85d3f);
+      var skin = mat(0xffe3c2), hairM = mat(0x8ec9ee), hairD = mat(0x67a9dc), dressM = mat(0x1d1d26),
+          whiteM = mat(0xffffff), darkM = mat(0x14141c), ribbonM = mat(0x0e0e13),
+          blushM = mat(0xf6a58e), stockM = mat(0x33333f), laceM = mat(0xf4f4f8);
+      function mesh(geo, material, x, y, z, parent) {
+        var m = new THREE.Mesh(geo, material); m.position.set(x||0, y||0, z||0); (parent||bodyG).add(m); return m;
+      }
       var girl = new THREE.Group(); scene.add(girl);
       var bodyG = new THREE.Group(); girl.add(bodyG);
-      // dress: cone + apron + headband
-      var dress = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.78, 1.05, 20), dressM); dress.position.y = 1.02; bodyG.add(dress);
-      var apron = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.6, 0.72, 20, 1, false, -0.6, 1.2), whiteM); apron.position.set(0, 0.98, 0.06); bodyG.add(apron);
-      var torso = new THREE.Mesh(new THREE.SphereGeometry(0.36, 18, 14), dressM); torso.position.y = 1.58; torso.scale.y = 0.8; bodyG.add(torso);
-      // head group (look, tilt, bow, sleep droop)
-      var headG = new THREE.Group(); headG.position.y = 2.12; bodyG.add(headG);
-      var head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 22, 18), skin); headG.add(head);
-      var hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.5, 22, 18), hairM); hairTop.position.set(0, 0.1, -0.04); hairTop.scale.set(1, 0.88, 1); headG.add(hairTop);
-      var faceCut = new THREE.Mesh(new THREE.SphereGeometry(0.43, 22, 18), skin); faceCut.position.set(0, -0.05, 0.1); headG.add(faceCut);
-      var hairSideL = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.62, 10), hairD); hairSideL.position.set(-0.46, -0.18, 0.02); headG.add(hairSideL);
-      var hairSideR = hairSideL.clone(); hairSideR.position.x = 0.46; headG.add(hairSideR);
-      var band = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.055, 8, 22, Math.PI), whiteM); band.position.set(0, 0.2, 0.02); band.rotation.z = 0; headG.add(band);
-      var eyeGeo = new THREE.SphereGeometry(0.055, 10, 10);
-      var eyeL = new THREE.Mesh(eyeGeo, darkM); eyeL.position.set(-0.17, 0.02, 0.42); eyeL.scale.y = 1.7; headG.add(eyeL);
-      var eyeR = eyeL.clone(); eyeR.position.x = 0.17; headG.add(eyeR);
-      var blushGeo = new THREE.SphereGeometry(0.06, 8, 8);
-      var blushM = mat(0xf6a58e);
-      var bL = new THREE.Mesh(blushGeo, blushM); bL.position.set(-0.3, -0.14, 0.38); bL.scale.set(1.4, 0.6, 0.4); headG.add(bL);
-      var bR = bL.clone(); bR.position.x = 0.3; headG.add(bR);
-      // arms on shoulder pivots
-      function makeArm(side) {
-        var g = new THREE.Group(); g.position.set(0.4 * side, 1.72, 0);
-        var a = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.62, 10), skin); a.position.y = -0.31; g.add(a);
-        var cuff = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), whiteM); cuff.position.y = -0.04; g.add(cuff);
-        bodyG.add(g); return g;
-      }
-      var armL = makeArm(-1), armR = makeArm(1);
-      // legs on hip pivots
+
+      // ---- Legs: pivots at the skirt hem so short legs + shoes step out below it
       function makeLeg(side) {
-        var g = new THREE.Group(); g.position.set(0.17 * side, 0.55, 0);
-        var l = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.5, 10), skin); l.position.y = -0.25; g.add(l);
-        var shoe = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), darkM); shoe.position.set(0, -0.52, 0.04); shoe.scale.set(1, 0.6, 1.5); g.add(shoe);
-        bodyG.add(g); return g;
+        var g = new THREE.Group(); g.position.set(0.15 * side, 0.70, 0); bodyG.add(g);
+        var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.05, 0.52, 10), stockM); leg.position.y = -0.26; g.add(leg);
+        var sock = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.062, 0.1, 10), whiteM); sock.position.y = -0.06; g.add(sock);
+        var shoe = new THREE.Mesh(new THREE.SphereGeometry(0.105, 12, 10), darkM); shoe.position.set(0, -0.55, 0.05); shoe.scale.set(0.95, 0.55, 1.6); g.add(shoe);
+        var strap = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.016, 6, 12), darkM); strap.position.y = -0.47; strap.rotation.x = 0.4; g.add(strap);
+        return g;
       }
       var legL = makeLeg(-1), legR = makeLeg(1);
-      girl.position.y = -1.55;
+
+      // ---- Skirt: lathe-turned flare from waist to below the knee
+      var skirtPts = [];
+      [[0.295,1.62],[0.315,1.48],[0.36,1.28],[0.44,1.05],[0.54,0.84],[0.625,0.70],[0.645,0.65]].forEach(function(pt){ skirtPts.push(new THREE.Vector2(pt[0], pt[1])); });
+      var skirt = new THREE.Mesh(new THREE.LatheGeometry(skirtPts, 28), dressM); bodyG.add(skirt);
+      // white frilled hem: flattened torus + a ring of small ruffle spheres
+      var hem = mesh(new THREE.TorusGeometry(0.635, 0.045, 8, 28), whiteM, 0, 0.66, 0); hem.rotation.x = Math.PI/2; hem.scale.z = 0.6;
+      for (var hi = 0; hi < 14; hi++) {
+        var ha = (hi / 14) * Math.PI * 2;
+        var ruffle = mesh(new THREE.SphereGeometry(0.055, 8, 8), whiteM, Math.cos(ha) * 0.635, 0.645, Math.sin(ha) * 0.635);
+        ruffle.scale.y = 0.7;
+      }
+      // ---- Apron: shaped, extruded white panel down the front of the skirt
+      var apronShape = new THREE.Shape();
+      apronShape.moveTo(-0.20, 0); apronShape.lineTo(0.20, 0);
+      apronShape.lineTo(0.30, -0.62); apronShape.quadraticCurveTo(0.31, -0.78, 0.16, -0.80);
+      apronShape.lineTo(-0.16, -0.80); apronShape.quadraticCurveTo(-0.31, -0.78, -0.30, -0.62);
+      apronShape.lineTo(-0.20, 0);
+      var apronGeo = new THREE.ExtrudeGeometry(apronShape, {depth: 0.03, bevelEnabled: false});
+      var apronG = new THREE.Group(); apronG.position.set(0, 1.56, 0.285); apronG.rotation.x = -0.20; bodyG.add(apronG);
+      var apron = new THREE.Mesh(apronGeo, whiteM); apronG.add(apron);
+      var apronFrill = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.028, 6, 18, Math.PI), laceM);
+      apronFrill.position.set(0, -0.78, 0.03); apronFrill.rotation.z = Math.PI; apronFrill.scale.y = 0.6; apronG.add(apronFrill);
+
+      // ---- Torso / corset waist with white lacing down the front
+      var torso = mesh(new THREE.CylinderGeometry(0.335, 0.295, 0.52, 20), dressM, 0, 1.86, 0);
+      for (var li = 0; li < 4; li++) {
+        var ly = 2.02 - li * 0.11;
+        var laceA = mesh(new THREE.BoxGeometry(0.20, 0.022, 0.02), laceM, 0, ly, 0.315); laceA.rotation.z = 0.55;
+        var laceB = mesh(new THREE.BoxGeometry(0.20, 0.022, 0.02), laceM, 0, ly, 0.315); laceB.rotation.z = -0.55;
+      }
+      // white frilled chest panel + collar + black neck ribbon bow
+      var chest = mesh(new THREE.SphereGeometry(0.30, 16, 12), whiteM, 0, 2.10, 0.10); chest.scale.set(1.05, 0.72, 0.62);
+      var collar = mesh(new THREE.TorusGeometry(0.185, 0.05, 8, 18), whiteM, 0, 2.26, 0.02); collar.rotation.x = Math.PI/2 - 0.25;
+      var bowC = mesh(new THREE.SphereGeometry(0.05, 10, 8), ribbonM, 0, 2.20, 0.335);
+      var bowL = mesh(new THREE.ConeGeometry(0.055, 0.15, 8), ribbonM, -0.085, 2.20, 0.325); bowL.rotation.z = Math.PI/2 + 0.25;
+      var bowR = mesh(new THREE.ConeGeometry(0.055, 0.15, 8), ribbonM, 0.085, 2.20, 0.325); bowR.rotation.z = -Math.PI/2 - 0.25;
+      var neck = mesh(new THREE.CylinderGeometry(0.09, 0.10, 0.14, 10), skin, 0, 2.30, 0);
+
+      // ---- Arms: puff sleeves, white frill cuffs, pale arms and hands at her sides
+      function makeArm(side) {
+        var g = new THREE.Group(); g.position.set(0.375 * side, 2.08, 0); bodyG.add(g);
+        var puff = new THREE.Mesh(new THREE.SphereGeometry(0.165, 14, 12), dressM); puff.position.y = -0.06; puff.scale.set(1, 0.9, 1); g.add(puff);
+        var cuff = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.04, 8, 14), whiteM); cuff.position.y = -0.20; cuff.rotation.x = Math.PI/2; g.add(cuff);
+        var a = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.045, 0.46, 10), skin); a.position.y = -0.44; g.add(a);
+        var hand = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), skin); hand.position.y = -0.70; hand.scale.y = 1.25; g.add(hand);
+        g.rotation.z = side * -0.10;
+        return g;
+      }
+      var armL = makeArm(-1), armR = makeArm(1);
+
+      // ---- Head group: big chibi head (~40% of her height)
+      var headG = new THREE.Group(); headG.position.y = 2.34; bodyG.add(headG);
+      var head = new THREE.Mesh(new THREE.SphereGeometry(0.55, 26, 20), skin); head.position.y = 0.40; headG.add(head);
+      // Hair: back mass + shaped cap + straight bangs + long side strands
+      var hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.585, 26, 20), hairM); hairBack.position.set(0, 0.47, -0.09); hairBack.scale.set(1, 1.02, 1); headG.add(hairBack);
+      var hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.575, 26, 18, 0, Math.PI * 2, 0, Math.PI * 0.52), hairM); hairCap.position.set(0, 0.44, 0.01); hairCap.rotation.x = -0.18; headG.add(hairCap);
+      for (var bi = -2; bi <= 2; bi++) {
+        var bang = new THREE.Mesh(new THREE.SphereGeometry(0.115, 10, 8), hairM);
+        bang.position.set(bi * 0.185, 0.62, 0.475 - Math.abs(bi) * 0.028); bang.scale.set(1.05, 1.5, 0.55); headG.add(bang);
+      }
+      function sideStrand(side, front) {
+        var st = new THREE.Mesh(new THREE.SphereGeometry(0.135, 12, 10), hairD);
+        st.position.set(0.50 * side, 0.06, front ? 0.30 : -0.16); st.scale.set(0.75, 2.6, 0.75); headG.add(st); return st;
+      }
+      var strandL = sideStrand(-1, true), strandR = sideStrand(1, true);
+      sideStrand(-1, false); sideStrand(1, false);
+      // small black X hair clip on her left hair (viewer right)
+      var clipA = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.035, 0.025), darkM); clipA.position.set(0.335, 0.80, 0.455); clipA.rotation.z = 0.7; clipA.rotation.y = 0.35; headG.add(clipA);
+      var clipB = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.035, 0.025), darkM); clipB.position.set(0.335, 0.80, 0.455); clipB.rotation.z = -0.7; clipB.rotation.y = 0.35; headG.add(clipB);
+      // Face: gently CLOSED curved eyes (thin torus arcs), tiny mouth, pink blush discs
+      function closedEye(side) {
+        var e = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.014, 6, 16, Math.PI), darkM);
+        e.position.set(0.20 * side, 0.36, 0.525); e.rotation.x = -0.12; e.rotation.y = side * 0.18; headG.add(e); return e;
+      }
+      var eyeL = closedEye(-1), eyeR = closedEye(1);
+      var mouth = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.011, 6, 12, Math.PI), darkM);
+      mouth.position.set(0, 0.185, 0.545); mouth.rotation.z = Math.PI; mouth.rotation.x = -0.1; headG.add(mouth);
+      var blushGeo = new THREE.CircleGeometry(0.072, 14);
+      var bL = new THREE.Mesh(blushGeo, blushM); bL.position.set(-0.335, 0.20, 0.455); bL.rotation.y = -0.5; headG.add(bL);
+      var bR = new THREE.Mesh(blushGeo, blushM); bR.position.set(0.335, 0.20, 0.455); bR.rotation.y = 0.5; headG.add(bR);
+      // Maid headdress: frilled band across the top of the hair + centre black ribbon
+      var headbandG = new THREE.Group(); headbandG.position.set(0, 0.86, 0.06); headbandG.rotation.x = -0.25; headG.add(headbandG);
+      for (var fi = 0; fi < 9; fi++) {
+        var fa = Math.PI * (0.12 + 0.76 * (fi / 8));
+        var frill = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), whiteM);
+        frill.position.set(Math.cos(fa) * 0.47, Math.sin(fa) * 0.47, 0); frill.scale.set(1, 1.25, 0.6); headbandG.add(frill);
+      }
+      var bandArc = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.028, 6, 22, Math.PI), whiteM); headbandG.add(bandArc);
+      var hb1 = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.13, 8), ribbonM); hb1.position.set(-0.075, 0.50, 0.02); hb1.rotation.z = Math.PI/2 + 0.3; headbandG.add(hb1);
+      var hb2 = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.13, 8), ribbonM); hb2.position.set(0.075, 0.50, 0.02); hb2.rotation.z = -Math.PI/2 - 0.3; headbandG.add(hb2);
+      var hbC = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), ribbonM); hbC.position.set(0, 0.50, 0.02); headbandG.add(hbC);
+
+      girl.position.y = -1.72;
       var walkT = 0.15, phase = 0, idleIdx = 0, idleStart = Date.now(), reactStart = 0, lastReact = '';
-      var idleNames = ['blink','tilt','sway','bow','spin','jump','wave'];
+      var idleNames = ['tilt','sway','bow','spin','jump','wave'];
       function ease(t){ return t<0.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
       var hidden = false;
       document.addEventListener('visibilitychange', function(){ hidden = document.hidden; });
@@ -489,46 +567,44 @@
         var reacting = now < mascotWaveUntil;
         if (reacting && !reactStart) { reactStart = now; lastReact = mascotBtn ? (mascotBtn.getAttribute('data-reaction')||'wave') : 'wave'; }
         if (!reacting) reactStart = 0;
-        phase += sleeping ? 0.008 : 0.09;
-        // walk along track
+        phase += sleeping ? 0.008 : 0.085;
+        // walk along her track at the left side, turning at the ends
         walkT += (sleeping ? 0 : 0.0016) * mascotDir;
         if (walkT > 1) { walkT = 1; mascotDir = -1; if (mascotBtn) mascotBtn.setAttribute('data-direction','left'); }
         if (walkT < 0) { walkT = 0; mascotDir = 1; if (mascotBtn) mascotBtn.setAttribute('data-direction','right'); }
-        girl.position.x = -0.95 + walkT * 1.9;
-        girl.position.y = -1.55 + Math.abs(Math.sin(phase)) * 0.06;
-        girl.rotation.y = mascotDir * 0.95;
-        var swing = sleeping ? 0.05 : Math.sin(phase) * 0.55;
+        girl.position.x = -0.55 + walkT * 1.1;
+        girl.position.y = -1.72 + Math.abs(Math.sin(phase)) * 0.05;
+        girl.rotation.y = mascotDir * 0.62;
+        var swing = sleeping ? 0.04 : Math.sin(phase) * 0.42;
         legL.rotation.x = swing; legR.rotation.x = -swing;
-        armL.rotation.x = -swing * 0.8; armR.rotation.x = swing * 0.8;
-        armL.rotation.z = 0.25; armR.rotation.z = -0.25;
-        dress.scale.x = dress.scale.z = 1 + Math.sin(phase * 0.5) * 0.02;
-        // idle performances rotate every 4s when not walking far / reacting / sleeping
+        armL.rotation.x = -swing * 0.7; armR.rotation.x = swing * 0.7;
+        armL.rotation.z = 0.10; armR.rotation.z = -0.10;
+        skirt.scale.x = skirt.scale.z = 1 + Math.sin(phase * 0.5) * 0.015;
+        // idle performances rotate every 4s when not reacting / sleeping
         var idleName = idleNames[Math.floor(now / 4000) % idleNames.length];
         if (mascotBtn) mascotBtn.setAttribute('data-idle', sleeping ? 'sleep' : (reacting ? lastReact : idleName));
-        var it = (now % 4000) / 4000, ie = ease(Math.min(1, it * 2)) * (it > 0.5 ? 0 : 1);
-        headG.rotation.z = 0; headG.rotation.x = 0; bodyG.rotation.x = 0; bodyG.position.y = 0;
+        var it = (now % 4000) / 4000;
+        headG.rotation.z = 0; headG.rotation.x = 0; bodyG.rotation.x = 0; bodyG.rotation.z = 0; bodyG.position.y = 0;
+        strandL.rotation.z = Math.sin(now * 0.0022) * 0.06; strandR.rotation.z = -Math.sin(now * 0.0022) * 0.06;
+        hairBack.position.y = 0.47 + Math.abs(Math.sin(phase * 0.5)) * 0.02;
         if (!reacting && !sleeping) {
-          if (idleName === 'tilt') headG.rotation.z = Math.sin(it * Math.PI) * 0.22;
-          if (idleName === 'sway') { bodyG.rotation.z = Math.sin(now * 0.004) * 0.07; armL.rotation.z = 0.25 + Math.sin(now*0.004)*0.3; armR.rotation.z = -0.25 - Math.sin(now*0.004)*0.3; }
-          if (idleName === 'bow') { bodyG.rotation.x = Math.sin(Math.min(1,it*1.4) * Math.PI) * 0.38; dress.scale.x = dress.scale.z = 1 + Math.sin(Math.min(1,it*1.4)*Math.PI) * 0.13; }
+          if (idleName === 'tilt') headG.rotation.z = Math.sin(it * Math.PI) * 0.20;
+          if (idleName === 'sway') { bodyG.rotation.z = Math.sin(now * 0.004) * 0.06; armL.rotation.z = 0.10 + Math.sin(now*0.004)*0.28; armR.rotation.z = -0.10 - Math.sin(now*0.004)*0.28; }
+          if (idleName === 'bow') { bodyG.rotation.x = Math.sin(Math.min(1,it*1.4) * Math.PI) * 0.36; skirt.scale.x = skirt.scale.z = 1 + Math.sin(Math.min(1,it*1.4)*Math.PI) * 0.12; }
           if (idleName === 'spin') girl.rotation.y += it * Math.PI * 2 * 0.12;
-          if (idleName === 'jump') bodyG.position.y = Math.sin(Math.min(1,it*1.6) * Math.PI) * 0.34;
-          if (idleName === 'wave') { armR.rotation.z = -2.4 + Math.sin(now * 0.02) * 0.35; armR.rotation.x = 0; }
+          if (idleName === 'jump') bodyG.position.y = Math.sin(Math.min(1,it*1.6) * Math.PI) * 0.30;
+          if (idleName === 'wave') { armR.rotation.z = 2.35 + Math.sin(now * 0.02) * 0.35; armR.rotation.x = 0; }
         }
         if (reacting) {
-          if (lastReact === 'wave') { armR.rotation.z = -2.4 + Math.sin(now * 0.022) * 0.4; armR.rotation.x = 0; }
+          if (lastReact === 'wave') { armR.rotation.z = 2.35 + Math.sin(now * 0.022) * 0.4; armR.rotation.x = 0; }
           if (lastReact === 'spin') girl.rotation.y += 0.28;
-          if (lastReact === 'jump') bodyG.position.y = Math.abs(Math.sin((now - reactStart) * 0.012)) * 0.3;
-          if (lastReact === 'bow') bodyG.rotation.x = Math.sin(Math.min(1,(now-reactStart)/900) * Math.PI) * 0.4;
+          if (lastReact === 'jump') bodyG.position.y = Math.abs(Math.sin((now - reactStart) * 0.012)) * 0.28;
+          if (lastReact === 'bow') bodyG.rotation.x = Math.sin(Math.min(1,(now-reactStart)/900) * Math.PI) * 0.38;
         }
-        if (sleeping) { headG.rotation.x = 0.34 + Math.sin(now * 0.0012) * 0.03; bodyG.rotation.x = 0.1; }
-        // follow visitor: head turns a little toward the mouse
-        headG.rotation.y = Math.max(-0.35, Math.min(0.35, mouseNX * 0.35)) - mascotDir * 0.2;
-        if (!sleeping) headG.rotation.x += Math.max(-0.15, Math.min(0.15, mouseNY * 0.15));
-        // blink: eyes squash briefly every ~3.4s
-        var blink = (now % 3400) > 3250 ? 0.12 : 1;
-        eyeL.scale.y = 1.7 * blink; eyeR.scale.y = 1.7 * blink;
-        hairTop.position.y = 0.1 + Math.abs(Math.sin(phase * 0.5)) * 0.03;
+        if (sleeping) { headG.rotation.x = 0.32 + Math.sin(now * 0.0012) * 0.03; bodyG.rotation.x = 0.09; }
+        // follow visitor: head turns a little toward the mouse (subtle, her eyes are closed)
+        headG.rotation.y = Math.max(-0.30, Math.min(0.30, mouseNX * 0.30)) - mascotDir * 0.15;
+        if (!sleeping) headG.rotation.x += Math.max(-0.12, Math.min(0.12, mouseNY * 0.12));
         renderer.render(scene, camera);
       }
       animate();

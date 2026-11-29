@@ -196,7 +196,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:.85r
 .agent-speech .typing-dot:nth-child(2){animation-delay:.2s}.agent-speech .typing-dot:nth-child(3){animation-delay:.4s}
 @keyframes typingBlink{0%,100%{opacity:.25}50%{opacity:1}}
 /* Mascot */
-.mascot-wrap{position:fixed;left:10px;bottom:10px;z-index:60;width:190px;height:230px;pointer-events:none}
+.mascot-wrap{position:fixed;left:10px;bottom:10px;z-index:60;width:200px;height:348px;pointer-events:none}
 .mascot{pointer-events:auto;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);position:absolute;left:0;bottom:0;display:grid;justify-items:center;gap:.1rem;padding:0}
 .mascot-figure{display:block;animation:mascotTrack 9s ease-in-out infinite;transform-origin:50% 100%}
 .mascot.is-to-right .mascot-figure{animation:none;transform:translateX(58px) scaleX(1);transition:transform 1.6s ease}
@@ -224,11 +224,11 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:.85r
 @media (prefers-reduced-motion:reduce){.mascot-figure,.mascot-figure svg,.m-hair-back,.m-arm-l,.m-arm-r,.m-leg-l,.m-leg-r,.m-eye{animation:none!important}}
 
 /* Mascot 3D stage */
-.mascot-stage{display:block;width:150px;height:170px}
-#mascotCanvas{display:block;width:150px;height:170px;background:transparent}
-.mascot-fallback{display:grid;place-items:center;width:110px;height:110px;margin:20px auto;border-radius:50%;background:#57a8e8;color:#fff;font-weight:700;text-align:center;padding:.6rem}
+.mascot-stage{display:block;width:180px;height:300px}
+#mascotCanvas{display:block;width:180px;height:300px;background:transparent}
+.mascot-fallback{display:grid;place-items:center;width:130px;height:190px;margin:40px auto;border-radius:70px 70px 24px 24px;background:#57a8e8;color:#fff;font-weight:700;text-align:center;padding:.6rem}
 .mascot.is-to-right,.mascot.is-to-left{transform:none}
-@media (max-width:680px){.mascot-stage{width:96px;height:110px}#mascotCanvas{width:96px;height:110px}}
+@media (max-width:680px){.mascot-wrap{width:128px;height:224px}.mascot-stage{width:108px;height:180px}#mascotCanvas{width:108px;height:180px}.mascot-fallback{width:84px;height:120px;margin:24px auto}}
 
 .mascot-sleepz{position:absolute;left:86px;bottom:calc(100% + 44px);font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--teal);font-size:1.05rem;letter-spacing:.2em;animation:sleepFloat 2s ease-in-out infinite}
 @keyframes sleepFloat{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-6px);opacity:1}}
