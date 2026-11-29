@@ -4,7 +4,7 @@ A portfolio built as a 3D house for Abubakar Mughal, Web Developer and Automatio
 
 ## The house
 
-No page header, no page scrollbar, no side dots. The house is one full screen; you walk room to room with the bottom bar buttons or the arrow keys, and the camera glides between rooms.
+No page header, no visible page scrollbar, no room buttons. The house is one full screen; you scroll with the mouse wheel (or swipe on touch) to walk room to room, the camera glides smoothly through the house as you scroll and settles on the nearest room, and the arrow keys still work as a fallback. Rendering polish: frame-rate independent camera damping, adaptive pixel ratio that steps down if the frame rate drops, time-based TV and computer screen updates, throttled trophy hover checks, and rendering pauses when the tab is hidden or the text view is open.
 
 1. **Entrance Hall** — name plaque, the front door with a contact plaque, a red rug, and the three experience roles framed on the wall (HL Pro Tools, Hashturn, o1e Mortgage).
 2. **Living Room** — a big TV on the wall **playing Hash Movies** (the screen animates: poster colours cycle, ratings change, a play bar runs), a sofa and coffee table, framed posters for o1e Mortgage, Hermes, Daily Report Automation and Chessy, and a **staircase going up** on the right.
@@ -23,7 +23,7 @@ No page header, no page scrollbar, no side dots. The house is one full screen; y
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000 and use Next room or the arrow keys.
+Then visit http://localhost:8000 and scroll to walk through the house.
 
 ## Live
 

@@ -15,13 +15,13 @@
 <div class="fallback-bg" aria-hidden="true"></div>
 
 <main>
-  <p class="room-hint" id="roomHint">Welcome to my house. Walk room to room with the buttons below or the arrow keys. Hash Movies is playing on the living room TV, CampusVerse is open on the office computer, and the gold GitHub trophy in the office is clickable.</p>
+  <p class="room-hint" id="roomHint">Welcome to my house. Scroll with your mouse wheel to walk room to room. Hash Movies is playing on the living room TV, CampusVerse is open on the office computer, and the gold GitHub trophy in the office is clickable.</p>
 
+  <div class="scroll-track" aria-hidden="true"><div class="scroll-progress" id="scrollProgress"></div></div>
   <div class="hud hud-bottom">
-    <button type="button" class="btn btn-ghost" id="prevRoom">Previous</button>
     <strong class="room-label" id="roomLabel">Entrance Hall</strong>
-    <button type="button" class="btn btn-accent" id="nextRoom">Next room</button>
-    <nav class="room-nav" id="roomNav" aria-label="Go to a room"></nav>
+    <span class="room-dots" id="roomDots" aria-hidden="true"></span>
+    <span class="scroll-hint">Scroll to walk through the house</span>
     <button type="button" class="btn btn-ghost" id="showAll">All details as text</button>
     <a class="btn btn-ghost" href="https://calendly.com/abubakarmughal1401/30min" target="_blank" rel="noopener">Book a call</a>
   </div>

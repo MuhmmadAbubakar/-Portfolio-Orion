@@ -23,16 +23,20 @@ var ROOMS=[
  {name:"Upstairs Office",cam:[102,11.6,13],look:[102,10.4,-10]}
 ];
 var roomLabel=document.getElementById('roomLabel');
-var roomNav=document.getElementById('roomNav');var navBtns=[];
-ROOMS.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.textContent=r.name;b.addEventListener('click',function(){goTo(i);});roomNav.appendChild(b);navBtns.push(b);});
+var roomDots=document.getElementById('roomDots');var navDots=[];
+if(roomDots){ROOMS.forEach(function(r,i){var s=document.createElement('span');s.className='room-dot';s.title=r.name;s.setAttribute('aria-hidden','true');roomDots.appendChild(s);navDots.push(s);});}
 var projectList=document.getElementById('projectList');
 if(projectList){PROJECTS.forEach(function(p){var h=document.createElement('h3');h.textContent=p.title;var t=document.createElement('p');t.textContent=p.tag+'. '+p.body+' '+p.note;projectList.appendChild(h);projectList.appendChild(t);});}
-var current=0;
-function goTo(i){current=Math.max(0,Math.min(ROOMS.length-1,i));if(roomLabel)roomLabel.textContent=ROOMS[current].name;navBtns.forEach(function(b,j){b.classList.toggle('is-active',j===current);});}
-var prev=document.getElementById('prevRoom'),next=document.getElementById('nextRoom');
-if(prev)prev.addEventListener('click',function(){goTo(current-1);});
-if(next)next.addEventListener('click',function(){goTo(current+1);});
-window.addEventListener('keydown',function(e){if(e.key==='ArrowRight')goTo(current+1);if(e.key==='ArrowLeft')goTo(current-1);});
+var current=0,progressTarget=0,progressSmooth=0;
+function setRoomLabel(){var idx=Math.round(progressSmooth);if(roomLabel&&current!==idx){current=idx;}if(roomLabel)roomLabel.textContent=ROOMS[Math.max(0,Math.min(ROOMS.length-1,idx))].name;navDots.forEach(function(d,j){d.classList.toggle('is-active',j===idx);});var bar=document.getElementById('scrollProgress');if(bar)bar.style.transform='scaleX('+(ROOMS.length>1?progressSmooth/(ROOMS.length-1):0)+')';}
+function goTo(i){progressTarget=Math.max(0,Math.min(ROOMS.length-1,i));}
+window.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowDown')goTo(Math.round(progressTarget)+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')goTo(Math.round(progressTarget)-1);});
+var lastWheelAt=0;
+window.addEventListener('wheel',function(e){if(allDetails&&!allDetails.hidden)return;e.preventDefault();lastWheelAt=Date.now();var d=e.deltaY;if(e.deltaMode===1)d*=33;if(e.deltaMode===2)d*=window.innerHeight;progressTarget=Math.max(0,Math.min(ROOMS.length-1,progressTarget+d*0.0016));clearTimeout(window.__snapT);window.__snapT=setTimeout(function(){progressTarget=Math.round(progressTarget);},650);},{passive:false});
+var touchY=null;
+window.addEventListener('touchstart',function(e){touchY=e.touches[0].clientY;},{passive:true});
+window.addEventListener('touchmove',function(e){if(touchY===null||(allDetails&&!allDetails.hidden))return;var y=e.touches[0].clientY;progressTarget=Math.max(0,Math.min(ROOMS.length-1,progressTarget+(touchY-y)*0.005));touchY=y;},{passive:true});
+window.addEventListener('touchend',function(){touchY=null;progressTarget=Math.round(progressTarget);},{passive:true});
 var allDetails=document.getElementById('allDetails');
 var showAll=document.getElementById('showAll'),hideAll=document.getElementById('hideAll');
 if(showAll)showAll.addEventListener('click',function(){allDetails.hidden=false;});
@@ -138,11 +142,16 @@ function drawPC(f){
  x.fillStyle='#ffd98a';x.beginPath();x.arc(120+(f%8)*100,540,14,0,Math.PI*2);x.fill();
  pcScreen.tex.needsUpdate=true;
 }
+var pixelRatioCap=1.5, fpsSamples=0, fpsTime=0, fpsLowStreak=0;
 function initThree(){
  if(!window.THREE)return false;
  var canvas=document.getElementById('houseCanvas');
- try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});}catch(e){return false;}
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(window.innerWidth,window.innerHeight);
+ try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance',stencil:false,depth:true});}catch(e){return false;}
+ pixelRatioCap=Math.min(window.devicePixelRatio||1,1.5);
+ renderer.setPixelRatio(pixelRatioCap);renderer.setSize(window.innerWidth,window.innerHeight);
+ if(THREE.sRGBEncoding)renderer.outputEncoding=THREE.sRGBEncoding;
+ if(THREE.ACESFilmicToneMapping){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;}
+ renderer.shadowMap.enabled=false;
  scene=new THREE.Scene();scene.background=new THREE.Color(0x17110c);scene.fog=new THREE.Fog(0x17110c,55,190);
  camera=new THREE.PerspectiveCamera(66,window.innerWidth/window.innerHeight,0.1,600);
  scene.add(new THREE.AmbientLight(0xfff4e0,0.55));
@@ -150,30 +159,41 @@ function initThree(){
  drawTV(0);drawPC(0);
  camPos=new THREE.Vector3(ROOMS[0].cam[0],ROOMS[0].cam[1],ROOMS[0].cam[2]);
  lookCur=new THREE.Vector3(ROOMS[0].look[0],ROOMS[0].look[1],ROOMS[0].look[2]);
- window.addEventListener('resize',function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+ var resizeTimer=0;
+ window.addEventListener('resize',function(){if(resizeTimer)cancelAnimationFrame(resizeTimer);resizeTimer=requestAnimationFrame(function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});},{passive:true});
  var ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
- function pick(e){mouse.x=(e.clientX/window.innerWidth)*2-1;mouse.y=-(e.clientY/window.innerHeight)*2+1;ray.setFromCamera(mouse,camera);var hits=ray.intersectObject(trophy,true);return hits.length>0;}
- canvas.addEventListener('pointermove',function(e){canvas.style.cursor=pick(e)?'pointer':'default';});
+ function pick(e){if(!trophy)return false;mouse.x=(e.clientX/window.innerWidth)*2-1;mouse.y=-(e.clientY/window.innerHeight)*2+1;ray.setFromCamera(mouse,camera);var hits=ray.intersectObject(trophy,true);return hits.length>0;}
+ var pickQueued=false,lastPickEvent=null;
+ canvas.addEventListener('pointermove',function(e){lastPickEvent=e;if(pickQueued)return;pickQueued=true;requestAnimationFrame(function(){pickQueued=false;if(lastPickEvent)canvas.style.cursor=pick(lastPickEvent)?'pointer':'default';});},{passive:true});
  canvas.addEventListener('click',function(e){if(pick(e)){window.open('https://github.com/MuhmmadAbubakar','_blank');}});
  return true;
 }
 var has3D=initThree();
 if(!has3D&&allDetails){allDetails.hidden=false;}
 goTo(0);
-var lastTv=0,lastPc=0;
-function frame(){
+var lastTv=0,lastPc=0,tvStep=0,pcStep=0,lastTime=performance.now();
+function damp(cur,target,lambda,dt){return THREE.MathUtils?THREE.MathUtils.damp(cur,target,lambda,dt):cur+(target-cur)*(1-Math.exp(-lambda*dt));}
+function frame(now){
  requestAnimationFrame(frame);
+ var dt=Math.min(0.05,Math.max(0.001,(now-lastTime)/1000));lastTime=now;
  frameNo++;
- if(has3D){
-   if(frameNo-lastTv>45){drawTV(Math.floor(frameNo/45));lastTv=frameNo;}
-   if(frameNo-lastPc>70){drawPC(Math.floor(frameNo/70));lastPc=frameNo;}
-   var r=ROOMS[current];
-   camPos.x+=(r.cam[0]-camPos.x)*0.045;camPos.y+=(r.cam[1]-camPos.y)*0.045;camPos.z+=(r.cam[2]-camPos.z)*0.045;
-   lookCur.x+=(r.look[0]-lookCur.x)*0.045;lookCur.y+=(r.look[1]-lookCur.y)*0.045;lookCur.z+=(r.look[2]-lookCur.z)*0.045;
-   camera.position.copy(camPos);camera.lookAt(lookCur);
-   if(trophy){trophy.rotation.y+=0.01;}
-   renderer.render(scene,camera);
- }
+ if(!has3D||document.hidden)return;
+ if(allDetails&&!allDetails.hidden)return;
+ // Adaptive quality: if fps stays low, step pixel ratio down once at a time for a smoother frame rate
+ fpsSamples++;fpsTime+=dt;
+ if(fpsTime>=2){var fps=fpsSamples/fpsTime;fpsSamples=0;fpsTime=0;if(fps<42&&pixelRatioCap>1){fpsLowStreak++;if(fpsLowStreak>=2){pixelRatioCap=Math.max(1,pixelRatioCap-0.25);renderer.setPixelRatio(pixelRatioCap);fpsLowStreak=0;}}else fpsLowStreak=0;}
+ if(now-lastTv>750){drawTV(tvStep++);lastTv=now;}
+ if(now-lastPc>1150){drawPC(pcStep++);lastPc=now;}
+ progressSmooth=damp(progressSmooth,progressTarget,4.2,dt);setRoomLabel();
+ var i0=Math.max(0,Math.min(ROOMS.length-2,Math.floor(progressSmooth))),fr=Math.max(0,Math.min(1,progressSmooth-i0));
+ var a=ROOMS[i0],b=ROOMS[i0+1]||a;
+ var tc=[a.cam[0]+(b.cam[0]-a.cam[0])*fr,a.cam[1]+(b.cam[1]-a.cam[1])*fr,a.cam[2]+(b.cam[2]-a.cam[2])*fr];
+ var tl=[a.look[0]+(b.look[0]-a.look[0])*fr,a.look[1]+(b.look[1]-a.look[1])*fr,a.look[2]+(b.look[2]-a.look[2])*fr];
+ camPos.x=damp(camPos.x,tc[0],3.2,dt);camPos.y=damp(camPos.y,tc[1],3.2,dt);camPos.z=damp(camPos.z,tc[2],3.2,dt);
+ lookCur.x=damp(lookCur.x,tl[0],3.2,dt);lookCur.y=damp(lookCur.y,tl[1],3.2,dt);lookCur.z=damp(lookCur.z,tl[2],3.2,dt);
+ camera.position.copy(camPos);camera.lookAt(lookCur);
+ if(trophy){trophy.rotation.y+=dt*0.6;}
+ renderer.render(scene,camera);
 }
-frame();
+requestAnimationFrame(frame);
 })();
