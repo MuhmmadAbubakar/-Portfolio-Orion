@@ -1,9 +1,9 @@
 # Portfolio-Orion — One Room Portfolio
 
-Live: https://portfolio-orion.netlify.app/ (updates on the next push)
+Live: https://portfolio-orion.netlify.app/
 Repo: https://github.com/MuhmmadAbubakar/-Portfolio-Orion
 
-## What it is now (v8, local, not yet pushed)
+## What it is now (v8)
 One single 3D room, like a real room, instead of a house of rooms:
 - Scroll with the mouse wheel to look left, centre and right in the same room; moving the mouse looks around a little. No header, no visible scrollbar, no buttons to change view (arrow keys still work, plus touch swipe).
 - Centre: a person sits at a table and interacts with the room in a loop: typing on an open laptop, turning the pages of an open book, pointing up at the certificates and GitHub board, and drinking coffee.
